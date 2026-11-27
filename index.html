@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HackOverdrive · Free online AI hackathon for high schoolers</title>
-<meta name="description" content="HackOverdrive is a free, 48-hour online hackathon for U.S. high school students. Use any AI tool you want. April 9–11, 2027.">
+<meta name="description" content="HackOverdrive is a free, 48-hour online hackathon for U.S. high school students. Use any AI tool you want. April 2–4, 2027.">
 <meta property="og:title" content="HackOverdrive">
-<meta property="og:description" content="A free 48-hour online hackathon for U.S. high schoolers. Use any AI you want. April 9–11, 2027.">
+<meta property="og:description" content="A free 48-hour online hackathon for U.S. high schoolers. Use any AI you want. April 2–4, 2027.">
 <meta property="og:image" content="/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -71,6 +71,8 @@ h2{font-size:clamp(32px,4vw,48px);letter-spacing:-1.2px;line-height:1.05;margin:
 .rule{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
 .rule p{margin:0 0 16px;color:var(--muted);max-width:52ch}
 .rule p strong{color:var(--text);font-weight:500}
+.grading-h{margin:0 0 6px;font-size:22px;letter-spacing:-0.3px}
+.grading-sub{color:var(--muted);font-size:16px;margin:0 0 10px}
 .weights{list-style:none;margin:0;padding:0}
 .weights li{display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
 .weights li .bar{grid-column:1 / -1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
@@ -155,13 +157,13 @@ footer a:hover{color:var(--text)}
     <div class="hero">
       <div>
         <h1>Build anything. Use any AI.</h1>
-        <p class="lede">HackOverdrive is a free, 48-hour online hackathon for U.S. high schoolers. <strong>April 9–11, 2027.</strong> ChatGPT, Claude, Cursor, all of it: allowed and encouraged.</p>
+        <p class="lede">HackOverdrive is a free, 48-hour online hackathon for U.S. high schoolers. <strong>April 2–4, 2027.</strong> ChatGPT, Claude, Cursor, all of it: allowed and encouraged.</p>
         <div class="ctas">
           <a class="btn btn-red" href="https://forms.gle/e7iwMYwAeWEusj3f8" target="_blank" rel="noopener" id="notify">Get notified when registration opens</a>
           <a class="btn btn-ghost" href="https://discord.gg/u4y2Q9Tsv" target="_blank" rel="noopener">Join the Discord</a>
         </div>
         <div class="facts">
-          <div><b>$6,500+</b>in cash prizes</div>
+          <div><b>$50,000</b>in projected cash prizes</div>
           <div><b>48 hours</b>online, from anywhere</div>
           <div><b>Free</b>for every student</div>
         </div>
@@ -229,7 +231,9 @@ footer a:hover{color:var(--text)}
           <p>Finalists demo live on Zoom and answer judges' questions.</p>
         </div>
         <div>
-          <ul class="weights" aria-label="How projects are judged">
+          <h3 class="grading-h" id="grading-h">How projects are graded</h3>
+          <p class="grading-sub">Every project is scored on these five criteria, weighted like this.</p>
+          <ul class="weights" aria-labelledby="grading-h">
             <li><span>Impact</span><span>25%</span><span class="bar"><i style="width:25%"></i></span></li>
             <li><span>Technical execution</span><span>25%</span><span class="bar"><i style="width:25%"></i></span></li>
             <li><span>Creativity</span><span>20%</span><span class="bar"><i style="width:20%"></i></span></li>
@@ -245,15 +249,15 @@ footer a:hover{color:var(--text)}
         <div>
           <h2 id="prizes-h">Real cash, not credits.</h2>
           <ul class="podium">
-            <li><span class="what">1st place</span><span class="amt">$3,000</span></li>
-            <li><span class="what">2nd place</span><span class="amt">$1,500</span></li>
-            <li><span class="what">3rd place</span><span class="amt">$1,000</span></li>
-            <li><span class="what">Best Use of AI<small>For the team that directed AI most cleverly</small></span><span class="amt">$1,000</span></li>
+            <li><span class="what">1st place</span><span class="amt">$15,000</span></li>
+            <li><span class="what">2nd place</span><span class="amt">$8,000</span></li>
+            <li><span class="what">3rd place</span><span class="amt">$6,000</span></li>
+            <li><span class="what">Best Use of AI<small>For the team that directed AI most cleverly</small></span><span class="amt">$6,000</span></li>
           </ul>
         </div>
         <div>
-          <p class="intro prize-aside">Plus sponsor-named track prizes, and free AI credits for participants from our AI partners as they're announced.</p>
-          <p class="note">A team can win one of the four main prizes, and track prizes stack on top. Prize amounts can only go up from here.</p>
+          <p class="intro prize-aside">Plus $5,000 for the top project in each of the 3 sponsor-named tracks, and free AI credits for participants from AI partners as they're announced.</p>
+          <p class="note">Projected amounts, based on a $50,000 prize goal. Final amounts are announced as sponsors confirm. A team can win one of the four main prizes, and track prizes stack on top.</p>
         </div>
       </div>
     </section>
@@ -273,10 +277,10 @@ footer a:hover{color:var(--text)}
       <h2 id="schedule-h">Schedule</h2>
       <p class="intro">All times Central. Workshops and the livestream happen on Discord, Zoom and YouTube.</p>
       <ol class="schedule">
-        <li><time datetime="2027-04-09T18:00-05:00">Fri, April 9 · 6 pm</time><p><strong>Kickoff livestream.</strong> Rules, tracks, team matching. Hacking starts.</p></li>
-        <li><time datetime="2027-04-10">Sat, April 10</time><p><strong>Workshops and mentor hours.</strong> Building AI agents, shipping fast, making a great demo video.</p></li>
-        <li><time datetime="2027-04-11T18:00-05:00">Sun, April 11 · 6 pm</time><p><strong>Submissions due</strong> on Devpost.</p></li>
-        <li><time datetime="2027-04-17">Sat, April 17</time><p><strong>Finals livestream.</strong> Finalists demo live and winners are announced.</p></li>
+        <li><time datetime="2027-04-02T18:00-05:00">Fri, April 2 · 6 pm</time><p><strong>Kickoff livestream.</strong> Rules, tracks, team matching. Hacking starts.</p></li>
+        <li><time datetime="2027-04-03">Sat, April 3</time><p><strong>Workshops and mentor hours.</strong> Building AI agents, shipping fast, making a great demo video.</p></li>
+        <li><time datetime="2027-04-04T18:00-05:00">Sun, April 4 · 6 pm</time><p><strong>Submissions due</strong> on Devpost.</p></li>
+        <li><time datetime="2027-04-11">Sun, April 11</time><p><strong>Finals livestream.</strong> Finalists demo live and winners are announced.</p></li>
       </ol>
     </section>
 
