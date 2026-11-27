@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HackOverdrive · Free online AI hackathon for high schoolers</title>
+<meta name="description" content="HackOverdrive is a free, 48-hour online hackathon for U.S. high school students. Use any AI tool you want. April 9–11, 2027.">
+<meta property="og:title" content="HackOverdrive">
+<meta property="og:description" content="A free 48-hour online hackathon for U.S. high schoolers. Use any AI you want. April 9–11, 2027.">
+<meta property="og:image" content="/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B0D12; --panel:#12151D; --line:#232836;
+  --text:#F2F3F5; --muted:#A3A9B6;
+  --red:#FF2E4D; --blue:#5B9BFF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--text);font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px;line-height:1.55}
+a{color:var(--blue)}
+a:hover{color:#8DB8FF}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* nav */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700;font-size:22px;letter-spacing:-0.3px}
+.brand span span{color:var(--red)}
+.nav-links{display:flex;gap:22px;flex-wrap:wrap}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:16px}
+.nav-links a:hover{color:var(--text)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:48px;align-items:center;padding:56px 0 96px}
+.hero h1{font-size:clamp(44px,6.4vw,84px);line-height:0.98;letter-spacing:-2.5px;margin:0 0 24px;font-weight:700}
+.lede{font-size:21px;color:var(--muted);max-width:34ch;margin:0 0 32px}
+.lede strong{color:var(--text);font-weight:500}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:#ff4d66;color:#fff}
+.btn-ghost{border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--muted);color:var(--text)}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:16px;color:var(--muted)}
+.facts b{display:block;color:var(--text);font-size:22px;font-weight:700}
+
+.gauge{width:100%;max-width:440px;justify-self:center}
+.gauge svg{width:100%;height:auto;display:block}
+.g-arc{fill:none;stroke:var(--text);stroke-width:10;stroke-linecap:round}
+.g-red{fill:none;stroke:var(--red);stroke-width:10;stroke-linecap:round}
+.g-tick{stroke:var(--text);stroke-width:4;stroke-linecap:round}
+.g-tick-minor{stroke:#5A6172;stroke-width:2.5;stroke-linecap:round}
+.g-tick-red{stroke:var(--red);stroke-width:4;stroke-linecap:round}
+.g-num,.g-num-red{font:500 20px "Space Grotesk",sans-serif;text-anchor:middle;fill:var(--muted)}
+.g-num-red{fill:var(--red);font-weight:700}
+.needle{transform-origin:200px 200px;transform:rotate(481.5deg);animation:rev 1.6s cubic-bezier(.2,.8,.2,1) .3s both}
+@keyframes rev{0%{transform:rotate(225deg)}70%{transform:rotate(492deg)}100%{transform:rotate(481.5deg)}}
+.g-label{font:500 15px "Space Grotesk",sans-serif;fill:var(--muted);text-anchor:middle}
+@media (prefers-reduced-motion:reduce){.needle{animation:none}html{scroll-behavior:auto}}
+
+/* sections */
+section{padding:88px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(32px,4vw,48px);letter-spacing:-1.2px;line-height:1.05;margin:0 0 20px}
+.intro{color:var(--muted);max-width:60ch;margin:0 0 40px}
+
+.rule{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.rule p{margin:0 0 16px;color:var(--muted);max-width:52ch}
+.rule p strong{color:var(--text);font-weight:500}
+.weights{list-style:none;margin:0;padding:0}
+.weights li{display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+.weights li .bar{grid-column:1 / -1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.weights li .bar i{display:block;height:100%;background:var(--muted)}
+.weights li.ai .bar i{background:var(--blue)}
+.weights li.ai{color:var(--blue)}
+
+.prizes{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px}
+.podium{list-style:none;margin:0;padding:0}
+.podium li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.podium .amt{font-size:clamp(28px,3.4vw,40px);font-weight:700;letter-spacing:-1px}
+.podium li:first-child .amt{color:var(--red);font-size:clamp(40px,5vw,60px)}
+.podium .what{font-size:18px}
+.podium .what small{display:block;color:var(--muted);font-size:15px}
+.note{color:var(--muted);font-size:16px}
+.prize-aside{margin-top:72px}
+@media (max-width:880px){.prize-aside{margin-top:0}}
+
+.tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.track{border-top:3px solid var(--line);padding-top:18px}
+.track h3{margin:0 0 8px;font-size:20px;letter-spacing:-0.3px}
+.track p{margin:0;color:var(--muted);font-size:16px}
+.track.health{border-color:#FF2E4D}
+.track.energy{border-color:#FFB020}
+.track.safety{border-color:var(--blue)}
+.track.open{border-color:#8A90A0}
+
+.schedule{list-style:none;margin:0;padding:0;counter-reset:s}
+.schedule li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.schedule time{font-weight:700}
+.schedule p{margin:0;color:var(--muted)}
+.schedule p strong{color:var(--text);font-weight:500}
+
+.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;font-size:19px;font-weight:500;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:26px;color:var(--muted);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 18px;color:var(--muted);max-width:68ch}
+
+.sponsor{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.sponsor p{margin:0;color:var(--muted);max-width:56ch}
+
+footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--muted);font-size:15px}
+footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer .social{display:flex;gap:20px}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--text)}
+
+@media (max-width:880px){
+  .hero,.rule,.prizes{grid-template-columns:minmax(0,1fr)}
+  .hero{padding-top:24px}
+  .gauge{max-width:320px;order:-1}
+  .tracks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .schedule li{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+@media (max-width:520px){
+  body{font-size:17px}
+  .tracks{grid-template-columns:minmax(0,1fr)}
+  .nav-links{display:none}
+  section{padding:64px 0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="HackOverdrive home">
+      <svg width="32" height="32" viewBox="0 0 120 120" aria-hidden="true"><path d="M28.9 95.1 A44 44 0 1 1 91.1 95.1" fill="none" stroke="#F2F3F5" stroke-width="11" stroke-linecap="round"/><path d="M101.3 49 A44 44 0 0 1 91.1 95.1" fill="none" stroke="#FF2E4D" stroke-width="11" stroke-linecap="round"/><line x1="60" y1="64" x2="95.7" y2="77" stroke="#FF2E4D" stroke-width="9" stroke-linecap="round"/><circle cx="60" cy="64" r="9" fill="#F2F3F5"/></svg>
+      <span>Hack<span>Overdrive</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#rules">How it works</a>
+      <a href="#prizes">Prizes</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#faq">FAQ</a>
+      <a href="#sponsor">Sponsor</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>Build anything. Use any AI.</h1>
+        <p class="lede">HackOverdrive is a free, 48-hour online hackathon for U.S. high schoolers. <strong>April 9–11, 2027.</strong> ChatGPT, Claude, Cursor, all of it: allowed and encouraged.</p>
+        <div class="ctas">
+          <a class="btn btn-red" href="FORM_URL" id="notify">Get notified when registration opens</a>
+          <a class="btn btn-ghost" href="DISCORD_URL">Join the Discord</a>
+        </div>
+        <div class="facts">
+          <div><b>$6,500+</b>in cash prizes</div>
+          <div><b>48 hours</b>online, from anywhere</div>
+          <div><b>Free</b>for every student</div>
+        </div>
+      </div>
+      <div class="gauge">
+        <svg viewBox="0 0 400 380" role="img" aria-label="A tachometer with its needle in the redline">
+<path d="M81.2 318.8 A168 168 0 1 1 364.8 232.8" class="g-arc"/>
+<path d="M364.8 232.8 A168 168 0 0 1 318.8 318.8" class="g-red"/>
+<line x1="91.1" y1="308.9" x2="105.2" y2="294.8" class="g-tick"/>
+<text x="122.2" y="284.8" class="g-num">0</text>
+<line x1="76.3" y1="291.7" x2="84.3" y2="285.8" class="g-tick-minor"/>
+<line x1="64.2" y1="272.6" x2="73.0" y2="267.9" class="g-tick-minor"/>
+<line x1="55.0" y1="251.9" x2="64.4" y2="248.5" class="g-tick-minor"/>
+<line x1="49.0" y1="230.0" x2="68.6" y2="226.1" class="g-tick"/>
+<text x="92.1" y="228.5" class="g-num">1</text>
+<line x1="46.2" y1="207.6" x2="56.2" y2="207.1" class="g-tick-minor"/>
+<line x1="46.7" y1="184.9" x2="56.7" y2="185.9" class="g-tick-minor"/>
+<line x1="50.6" y1="162.6" x2="60.3" y2="165.0" class="g-tick-minor"/>
+<line x1="57.7" y1="141.1" x2="76.2" y2="148.7" class="g-tick"/>
+<text x="98.4" y="164.9" class="g-num">2</text>
+<line x1="67.9" y1="120.8" x2="76.5" y2="126.0" class="g-tick-minor"/>
+<line x1="81.0" y1="102.3" x2="88.7" y2="108.6" class="g-tick-minor"/>
+<line x1="96.6" y1="85.9" x2="103.3" y2="93.3" class="g-tick-minor"/>
+<line x1="114.4" y1="72.0" x2="125.6" y2="88.6" class="g-tick"/>
+<text x="138.9" y="115.5" class="g-num">3</text>
+<line x1="134.2" y1="60.8" x2="138.4" y2="69.8" class="g-tick-minor"/>
+<line x1="155.3" y1="52.6" x2="158.2" y2="62.2" class="g-tick-minor"/>
+<line x1="177.4" y1="47.7" x2="178.9" y2="57.6" class="g-tick-minor"/>
+<line x1="200.0" y1="46.0" x2="200.0" y2="66.0" class="g-tick"/>
+<text x="200.0" y="97.0" class="g-num">4</text>
+<line x1="222.6" y1="47.7" x2="221.1" y2="57.6" class="g-tick-minor"/>
+<line x1="244.7" y1="52.6" x2="241.8" y2="62.2" class="g-tick-minor"/>
+<line x1="265.8" y1="60.8" x2="261.6" y2="69.8" class="g-tick-minor"/>
+<line x1="285.6" y1="72.0" x2="274.4" y2="88.6" class="g-tick"/>
+<text x="261.1" y="115.5" class="g-num">5</text>
+<line x1="303.4" y1="85.9" x2="296.7" y2="93.3" class="g-tick-minor"/>
+<line x1="319.0" y1="102.3" x2="311.3" y2="108.6" class="g-tick-minor"/>
+<line x1="332.1" y1="120.8" x2="323.5" y2="126.0" class="g-tick-minor"/>
+<line x1="342.3" y1="141.1" x2="323.8" y2="148.7" class="g-tick"/>
+<text x="301.6" y="164.9" class="g-num">6</text>
+<line x1="349.4" y1="162.6" x2="339.7" y2="165.0" class="g-tick-minor"/>
+<line x1="353.3" y1="184.9" x2="343.3" y2="185.9" class="g-tick-minor"/>
+<line x1="353.8" y1="207.6" x2="343.8" y2="207.1" class="g-tick-minor"/>
+<line x1="351.0" y1="230.0" x2="331.4" y2="226.1" class="g-tick-red"/>
+<text x="307.9" y="228.5" class="g-num-red">7</text>
+<line x1="345.0" y1="251.9" x2="335.6" y2="248.5" class="g-tick-red"/>
+<line x1="335.8" y1="272.6" x2="327.0" y2="267.9" class="g-tick-red"/>
+<line x1="323.7" y1="291.7" x2="315.7" y2="285.8" class="g-tick-red"/>
+<line x1="308.9" y1="308.9" x2="294.8" y2="294.8" class="g-tick-red"/>
+<text x="277.8" y="284.8" class="g-num-red">8</text>
+
+          <g class="needle"><line x1="200" y1="214" x2="200" y2="66" stroke="#FF2E4D" stroke-width="7" stroke-linecap="round"/></g>
+          <circle cx="200" cy="200" r="15" fill="#F2F3F5"/>
+          <text x="200" y="300" class="g-label">× 1000 ideas / min</text>
+        </svg>
+      </div>
+    </div>
+
+    <section id="rules" aria-labelledby="rules-h">
+      <div class="rule">
+        <div>
+          <h2 id="rules-h">The one rule most hackathons have, we dropped.</h2>
+          <p>Most hackathons ban AI or pretend it doesn't exist. Here, <strong>every AI tool is allowed</strong>, and knowing how to direct it well is part of the skill we judge.</p>
+          <p>Start from zero at kickoff, build for 48 hours in teams of 1–4, and submit a demo video and a public GitHub repo. Every team also explains how they used AI, including one moment it got something wrong and how they fixed it.</p>
+          <p>Finalists demo live on Zoom and answer judges' questions.</p>
+        </div>
+        <div>
+          <ul class="weights" aria-label="How projects are judged">
+            <li><span>Impact</span><span>25%</span><span class="bar"><i style="width:25%"></i></span></li>
+            <li><span>Technical execution</span><span>25%</span><span class="bar"><i style="width:25%"></i></span></li>
+            <li><span>Creativity</span><span>20%</span><span class="bar"><i style="width:20%"></i></span></li>
+            <li class="ai"><span>Use of AI</span><span>15%</span><span class="bar"><i style="width:15%"></i></span></li>
+            <li><span>Presentation</span><span>15%</span><span class="bar"><i style="width:15%"></i></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="prizes" aria-labelledby="prizes-h">
+      <div class="prizes">
+        <div>
+          <h2 id="prizes-h">Real cash, not credits.</h2>
+          <ul class="podium">
+            <li><span class="what">1st place</span><span class="amt">$3,000</span></li>
+            <li><span class="what">2nd place</span><span class="amt">$1,500</span></li>
+            <li><span class="what">3rd place</span><span class="amt">$1,000</span></li>
+            <li><span class="what">Best Use of AI<small>For the team that directed AI most cleverly</small></span><span class="amt">$1,000</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="intro prize-aside">Plus sponsor-named track prizes, and free AI credits for participants from our AI partners as they're announced.</p>
+          <p class="note">A team can win one of the four main prizes, and track prizes stack on top. Prize amounts can only go up from here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tracks" aria-labelledby="tracks-h">
+      <h2 id="tracks-h">Pick a track, or don't.</h2>
+      <p class="intro">Tracks are optional. Every project competes for the main prizes no matter what it's about.</p>
+      <div class="tracks">
+        <div class="track health"><h3>AI for Health</h3><p>Symptom checkers, fall-risk screening, medication reminders, mental-health tools.</p></div>
+        <div class="track energy"><h3>AI for Energy &amp; Climate</h3><p>Energy-use optimizers, flood and storm alerts, emissions trackers.</p></div>
+        <div class="track safety"><h3>AI for Safety &amp; Security</h3><p>Scam and phishing detectors, deepfake spotting, privacy tools. Defensive projects only.</p></div>
+        <div class="track open"><h3>Open</h3><p>Anything else you want to build. No theme required.</p></div>
+      </div>
+    </section>
+
+    <section id="schedule" aria-labelledby="schedule-h">
+      <h2 id="schedule-h">Schedule</h2>
+      <p class="intro">All times Central. Workshops and the livestream happen on Discord, Zoom and YouTube.</p>
+      <ol class="schedule">
+        <li><time datetime="2027-04-09T18:00-05:00">Fri, April 9 · 6 pm</time><p><strong>Kickoff livestream.</strong> Rules, tracks, team matching. Hacking starts.</p></li>
+        <li><time datetime="2027-04-10">Sat, April 10</time><p><strong>Workshops and mentor hours.</strong> Building AI agents, shipping fast, making a great demo video.</p></li>
+        <li><time datetime="2027-04-11T18:00-05:00">Sun, April 11 · 6 pm</time><p><strong>Submissions due</strong> on Devpost.</p></li>
+        <li><time datetime="2027-04-17">Sat, April 17</time><p><strong>Finals livestream.</strong> Finalists demo live and winners are announced.</p></li>
+      </ol>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">FAQ</h2>
+      <div class="faq">
+        <details><summary>Who can participate?</summary><p>Any high school student in the U.S., ages 13–18. A parent or guardian confirms by email when you register.</p></details>
+        <details><summary>Does it cost anything?</summary><p>No. HackOverdrive is completely free.</p></details>
+        <details><summary>Do I need coding experience?</summary><p>No. AI tools make it possible to build something real even if it's your first project. Workshops will help you get started.</p></details>
+        <details><summary>Can I really use ChatGPT, Claude or Cursor?</summary><p>Yes, any AI tool. You'll explain how you used it, and the teams that use it best score higher.</p></details>
+        <details><summary>Can I start building before the event?</summary><p>You can brainstorm ideas, but all code must be written during the 48 hours. Your GitHub commit history needs to start after kickoff.</p></details>
+        <details><summary>How big can teams be?</summary><p>1 to 4 people. Solo builders are welcome, and we'll help you find a team on Discord.</p></details>
+        <details><summary>How are prizes paid?</summary><p>Prizes are split equally among team members and paid by check or bank transfer after the event.</p></details>
+      </div>
+    </section>
+
+    <section id="sponsor" aria-labelledby="sponsor-h">
+      <div class="sponsor">
+        <div>
+          <h2 id="sponsor-h">Sponsor HackOverdrive</h2>
+          <p>Put your name on a track, fund the prizes that get students building, and meet some of the best young builders in the country.</p>
+        </div>
+        <a class="btn btn-red" href="mailto:hackoverdrive@gmail.com?subject=Sponsoring%20HackOverdrive">Email us about sponsoring</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="row">
+      <span>Run by high schoolers in Houston, Texas. Questions: <a href="mailto:hackoverdrive@gmail.com">hackoverdrive@gmail.com</a></span>
+      <span class="social">
+        <a href="https://instagram.com/hackoverdrive">Instagram</a>
+        <a href="https://tiktok.com/@hackoverdrive">TikTok</a>
+        <a href="DISCORD_URL">Discord</a>
+      </span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
