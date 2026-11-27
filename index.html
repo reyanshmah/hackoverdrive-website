@@ -88,7 +88,8 @@ h2{font-size:clamp(32px,4vw,48px);letter-spacing:-1.2px;line-height:1.05;margin:
 .podium .what{font-size:18px}
 .podium .what small{display:block;color:var(--muted);font-size:15px}
 .note{color:var(--muted);font-size:16px}
-.prize-aside{margin-top:72px}
+.prize-aside{margin-top:72px;font-size:22px;line-height:1.4}
+.prize-aside strong{color:var(--blue);font-weight:700}
 @media (max-width:880px){.prize-aside{margin-top:0}}
 
 .tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
@@ -247,16 +248,19 @@ footer a:hover{color:var(--text)}
     <section id="prizes" aria-labelledby="prizes-h">
       <div class="prizes">
         <div>
-          <h2 id="prizes-h">Real cash, not credits.</h2>
+          <h2 id="prizes-h">Real cash, plus credits.</h2>
           <ul class="podium">
             <li><span class="what">1st place</span><span class="amt">$15,000</span></li>
             <li><span class="what">2nd place</span><span class="amt">$8,000</span></li>
             <li><span class="what">3rd place</span><span class="amt">$6,000</span></li>
             <li><span class="what">Best Use of AI<small>For the team that directed AI most cleverly</small></span><span class="amt">$6,000</span></li>
+            <li><span class="what">AI for Health track<small>Top project in the track</small></span><span class="amt">$5,000</span></li>
+            <li><span class="what">AI for Energy &amp; Climate track<small>Top project in the track</small></span><span class="amt">$5,000</span></li>
+            <li><span class="what">AI for Safety &amp; Security track<small>Top project in the track</small></span><span class="amt">$5,000</span></li>
           </ul>
         </div>
         <div>
-          <p class="intro prize-aside">Plus $5,000 for the top project in each of the 3 sponsor-named tracks, and free AI credits for participants from AI partners as they're announced.</p>
+          <p class="intro prize-aside"><strong>Plus API credits</strong> for participants from AI partners, announced as they sign on.</p>
           <p class="note">Projected amounts, based on a $50,000 prize goal. Final amounts are announced as sponsors confirm. A team can win one of the four main prizes, and track prizes stack on top.</p>
         </div>
       </div>
