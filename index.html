@@ -394,7 +394,7 @@ footer a:hover{color:var(--text)}
     fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) })
       .then(function(){
         form.reset();
-        say("You're on the list. Watch your inbox in February.", "ok");
+        say("You're on the list. A confirmation email is on its way. If you don't see it, check spam and mark it \"Not spam.\"", "ok");
       })
       .catch(function(){
         say("That didn't go through. Check your connection and try again, or email hello@hackoverdrive.com.", "err");
