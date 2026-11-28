@@ -390,8 +390,10 @@ footer a:hover{color:var(--text)}
     }
     if (ENDPOINT.indexOf("http") !== 0) { say("Sign-ups aren't connected yet. Email hello@hackoverdrive.com to get on the list.", "err"); return; }
     btn.disabled = true; btn.textContent = "Sending…"; say("");
-    fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) })
-      .then(function(){
+    fetch(ENDPOINT, { method: "POST", body: new URLSearchParams(new FormData(form)) })
+      .then(function(r){ return r.json(); })
+      .then(function(res){
+        if (!res || !res.ok) throw new Error("not ok");
         form.reset();
         say("You're on the list. Watch your inbox in February.", "ok");
       })
