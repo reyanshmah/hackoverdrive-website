@@ -123,6 +123,7 @@ h2{font-size:clamp(32px,4vw,48px);letter-spacing:-1.2px;line-height:1.05;margin:
 .field{display:flex;flex-direction:column;gap:6px}
 .field.full{grid-column:1 / -1}
 .field label{font-size:15px;font-weight:500}
+.field .opt{color:var(--muted);font-weight:400}
 .field input,.field select{font:inherit;font-size:17px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:50px;width:100%}
 .field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
 .field input:focus,.field select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(91,155,255,.25)}
@@ -138,6 +139,10 @@ h2{font-size:clamp(32px,4vw,48px);letter-spacing:-1.2px;line-height:1.05;margin:
 @media (max-width:880px){.signup{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.form{grid-template-columns:minmax(0,1fr)}}
 
+.about{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.about-body p{color:var(--muted);margin:0 0 16px;max-width:60ch}
+.about-body p strong{color:var(--text);font-weight:500}
+@media (max-width:880px){.about{grid-template-columns:minmax(0,1fr)}}
 footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--muted);font-size:15px}
 footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
 footer .social{display:flex;gap:20px}
@@ -171,6 +176,7 @@ footer a:hover{color:var(--text)}
       <a href="#prizes">Prizes</a>
       <a href="#schedule">Schedule</a>
       <a href="#faq">FAQ</a>
+      <a href="#about">About</a>
       <a href="#sponsor">Sponsor</a>
     </nav>
   </header>
@@ -328,19 +334,30 @@ footer a:hover{color:var(--text)}
         <form class="form" id="signup-form" novalidate>
           <div class="field"><label for="f-first">First name</label><input id="f-first" name="first_name" autocomplete="given-name" required maxlength="60"></div>
           <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120"></div>
-          <div class="field full"><label for="f-school">School</label><input id="f-school" name="school" autocomplete="organization" required maxlength="120"></div>
-          <div class="field"><label for="f-grade">Grade</label>
-            <select id="f-grade" name="grade" required><option value="">Choose one</option><option>9th</option><option>10th</option><option>11th</option><option>12th</option></select></div>
-          <div class="field"><label for="f-state">State</label>
-            <select id="f-state" name="state" required><option value="">Choose one</option></select></div>
-          <div class="field full"><label for="f-heard">How did you hear about HackOverdrive?</label>
-            <select id="f-heard" name="heard" required><option value="">Choose one</option><option>Instagram</option><option>TikTok</option><option>Discord</option><option>A friend</option><option>A teacher or club</option><option>Hack Club</option><option>Search</option><option>Other</option></select></div>
+          <div class="field full"><label for="f-school">School <span class="opt">(optional)</span></label><input id="f-school" name="school" autocomplete="organization" maxlength="120"></div>
+          <div class="field"><label for="f-grade">Grade <span class="opt">(optional)</span></label>
+            <select id="f-grade" name="grade"><option value="">Choose one</option><option>9th</option><option>10th</option><option>11th</option><option>12th</option></select></div>
+          <div class="field"><label for="f-state">State <span class="opt">(optional)</span></label>
+            <select id="f-state" name="state"><option value="">Choose one</option></select></div>
+          <div class="field full"><label for="f-heard">How did you hear about HackOverdrive? <span class="opt">(optional)</span></label>
+            <select id="f-heard" name="heard"><option value="">Choose one</option><option>Instagram</option><option>TikTok</option><option>Discord</option><option>A friend</option><option>A teacher or club</option><option>Hack Club</option><option>Search</option><option>Other</option></select></div>
           <div class="hp" aria-hidden="true"><label for="f-trap">Leave this empty</label><input id="f-trap" name="ho_trap" type="text" tabindex="-1" autocomplete="one-time-code"></div>
           <label class="check"><input type="checkbox" name="eligible" value="yes" required> I'm a U.S. high school student and at least 13 years old.</label>
           <button class="btn btn-red" type="submit">Notify me</button>
           <p class="form-status" id="signup-status" role="status" aria-live="polite"></p>
           <p class="form-fine">Used only to send HackOverdrive updates. See the <a href="/privacy.html">privacy policy</a>.</p>
         </form>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-h">
+      <div class="about">
+        <h2 id="about-h">Who's behind HackOverdrive</h2>
+        <div class="about-body">
+          <p>HackOverdrive was started by <strong>Reyansh Maheshwari</strong>, a high school student in Houston, Texas, who wanted a hackathon where students compete using the AI tools they actually use.</p>
+          <p>An adult advisor oversees the event, adult judges and reviewers score every project, and adults never DM participants. Sign-up info is used only to send HackOverdrive updates and is never sold. The <a href="/privacy.html">privacy policy</a> has the details.</p>
+          <p>Questions? Email <a href="mailto:hello@hackoverdrive.com">hello@hackoverdrive.com</a>.</p>
+        </div>
       </div>
     </section>
 
@@ -385,22 +402,33 @@ footer a:hover{color:var(--text)}
     e.preventDefault();
     if (!form.checkValidity()) {
       var bad = form.querySelector(":invalid");
-      say(bad && bad.type === "checkbox" ? "Check the box to confirm you're a U.S. high schooler, 13 or older." : bad && bad.type === "email" ? "Enter a valid email address." : "Fill in every field to sign up.", "err");
+      say(bad && bad.type === "checkbox" ? "Check the box to confirm you're a U.S. high schooler, 13 or older." : bad && bad.type === "email" ? "Enter a valid email address." : "Enter your first name and email to sign up.", "err");
       if (bad) bad.focus();
       return;
     }
     if (ENDPOINT.indexOf("http") !== 0) { say("Sign-ups aren't connected yet. Email hello@hackoverdrive.com to get on the list.", "err"); return; }
     btn.disabled = true; btn.textContent = "Sending…"; say("");
-    // "no-cors" always delivers to Apps Script; some browsers block reading its reply.
-    fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) })
-      .then(function(){
-        form.reset();
-        say("You're on the list. A confirmation email is on its way. If you don't see it, check spam and mark it \"Not spam.\"", "ok");
-      })
-      .catch(function(){
-        say("That didn't go through. Check your connection and try again, or email hello@hackoverdrive.com.", "err");
-      })
-      .finally(function(){ btn.disabled = false; btn.textContent = "Notify me"; });
+    var id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2);
+    var data = new URLSearchParams(new FormData(form)); data.append("sub_id", id);
+    function done(ok){
+      btn.disabled = false; btn.textContent = "Notify me";
+      if (ok) { form.reset(); say("You're on the list. A confirmation email is on its way. If you don't see it, check spam and mark it \"Not spam.\"", "ok"); }
+      else say("That didn't go through. Try again in a minute, or email hello@hackoverdrive.com.", "err");
+    }
+    // Ask the script whether this exact sign-up was saved (no personal data in the URL).
+    function check(tries){
+      var cb = "hoCheck" + Math.random().toString(36).slice(2), tag = document.createElement("script"), settled = false;
+      function finish(ok){ if (settled) return; settled = true; try { delete window[cb]; } catch(e){ window[cb] = undefined; } tag.remove();
+        if (ok) done(true); else if (tries > 1) setTimeout(function(){ check(tries - 1); }, 1500); else done(false); }
+      window[cb] = function(res){ finish(!!(res && res.saved)); };
+      tag.onerror = function(){ finish(false); };
+      setTimeout(function(){ finish(false); }, 8000);
+      tag.src = ENDPOINT + "?check=" + encodeURIComponent(id) + "&callback=" + cb;
+      document.body.appendChild(tag);
+    }
+    fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: data })
+      .then(function(){ setTimeout(function(){ check(4); }, 800); })
+      .catch(function(){ done(false); });
   });
 })();
 </script>
