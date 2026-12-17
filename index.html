@@ -90,6 +90,13 @@ h2{font-size:clamp(32px,4vw,48px);letter-spacing:-1.2px;line-height:1.05;margin:
 .note{color:var(--muted);font-size:16px}
 .prize-aside{margin-top:72px;font-size:22px;line-height:1.4}
 .prize-aside strong{color:var(--blue);font-weight:700}
+.partner-prize{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.partner-prize a{display:inline-block}
+.partner-prize img{display:block;height:28px;width:auto}
+.partner-prize p{margin:14px 0 0;font-size:18px;line-height:1.45}
+.partners{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.partners p{margin:0;color:var(--muted);font-size:16px}
+.partners img{display:block;height:26px;width:auto}
 @media (max-width:880px){.prize-aside{margin-top:0}}
 
 .tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
@@ -285,6 +292,10 @@ footer a:hover{color:var(--text)}
         </div>
         <div>
           <p class="intro prize-aside"><strong>Plus API credits</strong> from AI partners, on top of the cash.</p>
+          <div class="partner-prize">
+            <a href="https://codecrafters.io" target="_blank" rel="noopener"><img src="codecrafters-logo.svg" alt="CodeCrafters" width="219" height="28"></a>
+            <p>Every member of the top three teams also gets CodeCrafters VIP: 2 years for 1st, 1 year for 2nd and 6 months for 3rd.</p>
+          </div>
           <p class="note">Projected amounts, based on a $13,500 prize goal. Final amounts are announced as sponsors confirm. A team can win one of the three main prizes, and track prizes stack on top.</p>
         </div>
       </div>
@@ -368,6 +379,10 @@ footer a:hover{color:var(--text)}
           <p>Put your name on a track, fund the prizes that get students building, and meet some of the best young builders in the country.</p>
         </div>
         <a class="btn btn-red" href="mailto:reyansh@hackoverdrive.com?subject=Sponsoring%20HackOverdrive">Email about sponsoring</a>
+      </div>
+      <div class="partners">
+        <p>Prize partners</p>
+        <a href="https://codecrafters.io" target="_blank" rel="noopener"><img src="codecrafters-logo.svg" alt="CodeCrafters" width="203" height="26"></a>
       </div>
     </section>
   </main>
