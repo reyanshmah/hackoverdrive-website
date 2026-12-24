@@ -9,14 +9,15 @@
 <meta property="og:description" content="A free 48-hour online hackathon for U.S. high schoolers. Use any AI you want. April 2–4, 2027.">
 <meta property="og:image" content="/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFD60A">
+<meta name="theme-color" content="#FF2E4D">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --signal:#FFD60A;      /* race-control yellow */
+  --signal:#FF2E4D;      /* logo red: main color */
+  --go:#2BD96B;          /* green light */
   --asphalt:#1A1A1A;     /* track surface */
   --kerb:#FF2E4D;        /* logo red: start lights, strike-through */
   --chalk:#FFFFFF;
@@ -81,19 +82,22 @@ h3{font-stretch:112%;font-weight:800;letter-spacing:-0.01em}
 .lights{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .pod{background:#0D0D0D;border-radius:10px;padding:10px 0;display:grid;gap:10px;justify-items:center}
 .lamp{width:min(44px,70%);aspect-ratio:1;border-radius:50%;background:#2A2A2A;box-shadow:inset 0 -4px 0 rgba(0,0,0,.35)}
-.pod .lamp.top{background:#2A2A2A}
-.lit .pod .lamp.bot{animation:light 4.2s steps(1,end) both}
+/* reds light up one by one, then every lamp turns green and stays green */
+.lamp.top,.lamp.bot{background:var(--go);box-shadow:0 0 18px var(--go)}
+.lit .pod .lamp{animation:3.6s steps(1,end) both}
+.lit .pod .lamp.top{animation-name:gtop}
 .lit .pod:nth-child(1) .lamp.bot{animation-name:l1}
 .lit .pod:nth-child(2) .lamp.bot{animation-name:l2}
 .lit .pod:nth-child(3) .lamp.bot{animation-name:l3}
 .lit .pod:nth-child(4) .lamp.bot{animation-name:l4}
 .lit .pod:nth-child(5) .lamp.bot{animation-name:l5}
-@keyframes l1{0%{background:#2A2A2A}12%{background:var(--kerb);box-shadow:0 0 18px var(--kerb)}80%{background:#2A2A2A;box-shadow:none}}
-@keyframes l2{0%{background:#2A2A2A}26%{background:var(--kerb);box-shadow:0 0 18px var(--kerb)}80%{background:#2A2A2A;box-shadow:none}}
-@keyframes l3{0%{background:#2A2A2A}40%{background:var(--kerb);box-shadow:0 0 18px var(--kerb)}80%{background:#2A2A2A;box-shadow:none}}
-@keyframes l4{0%{background:#2A2A2A}54%{background:var(--kerb);box-shadow:0 0 18px var(--kerb)}80%{background:#2A2A2A;box-shadow:none}}
-@keyframes l5{0%{background:#2A2A2A}68%{background:var(--kerb);box-shadow:0 0 18px var(--kerb)}80%{background:#2A2A2A;box-shadow:none}}
-.go{margin:18px 0 0;font-stretch:125%;font-weight:900;font-style:italic;font-size:19px;line-height:1.1;text-transform:uppercase;color:var(--signal)}
+@keyframes gtop{0%{background:#2A2A2A;box-shadow:none}80%,100%{background:var(--go);box-shadow:0 0 18px var(--go)}}
+@keyframes l1{0%{background:#2A2A2A;box-shadow:none}12%{background:var(--kerb);box-shadow:0 0 18px var(--kerb)}80%,100%{background:var(--go);box-shadow:0 0 18px var(--go)}}
+@keyframes l2{0%{background:#2A2A2A;box-shadow:none}26%{background:var(--kerb);box-shadow:0 0 18px var(--kerb)}80%,100%{background:var(--go);box-shadow:0 0 18px var(--go)}}
+@keyframes l3{0%{background:#2A2A2A;box-shadow:none}40%{background:var(--kerb);box-shadow:0 0 18px var(--kerb)}80%,100%{background:var(--go);box-shadow:0 0 18px var(--go)}}
+@keyframes l4{0%{background:#2A2A2A;box-shadow:none}54%{background:var(--kerb);box-shadow:0 0 18px var(--kerb)}80%,100%{background:var(--go);box-shadow:0 0 18px var(--go)}}
+@keyframes l5{0%{background:#2A2A2A;box-shadow:none}68%{background:var(--kerb);box-shadow:0 0 18px var(--kerb)}80%,100%{background:var(--go);box-shadow:0 0 18px var(--go)}}
+.go{margin:18px 0 0;font-stretch:125%;font-weight:900;font-style:italic;font-size:19px;line-height:1.1;text-transform:uppercase;color:var(--go)}
 .countdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 0;padding:16px 0 0;border-top:1px solid var(--line-d)}
 .countdown div{font-size:13px;color:var(--fog);font-weight:600}
 .countdown b{display:block;font-stretch:125%;font-weight:900;font-size:34px;line-height:1;color:var(--chalk);font-variant-numeric:tabular-nums}
@@ -158,7 +162,7 @@ section{padding:96px 0}
 .track h3{margin:0 0 8px;font-size:21px;color:var(--chalk)}
 .track p{margin:0;color:var(--fog);font-size:16px;position:relative}
 .track.health{--c:#FF4D63}
-.track.energy{--c:var(--signal)}
+.track.energy{--c:#FFB020}
 .track.safety{--c:#5C8DFF}
 .track.open{--c:var(--chalk)}
 
@@ -222,7 +226,7 @@ footer a:hover{color:var(--signal)}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .lit .pod .lamp.bot{animation:none}
+  .lit .pod .lamp{animation:none}
   .faq summary::after{transition:none}
 }
 
@@ -298,7 +302,7 @@ footer a:hover{color:var(--signal)}
           <div class="pod"><i class="lamp top"></i><i class="lamp bot"></i></div>
           <div class="pod"><i class="lamp top"></i><i class="lamp bot"></i></div>
         </div>
-        <p class="go">Lights out April 2, 6 pm CT</p>
+        <p class="go">Green light April 2, 6 pm CT</p>
         <div class="countdown" id="countdown" aria-live="off">
           <div><b id="cd-d">--</b>days</div>
           <div><b id="cd-h">--</b>hours</div>
