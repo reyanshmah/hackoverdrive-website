@@ -9,322 +9,389 @@
 <meta property="og:description" content="A free 48-hour online hackathon for U.S. high schoolers. Use any AI you want. April 2–4, 2027.">
 <meta property="og:image" content="/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFD60A">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0B0D12; --panel:#12151D; --line:#232836;
-  --text:#F2F3F5; --muted:#A3A9B6;
-  --red:#FF2E4D; --blue:#5B9BFF;
+  --signal:#FFD60A;      /* race-control yellow */
+  --asphalt:#1A1A1A;     /* track surface */
+  --kerb:#E10600;        /* start lights, kerbs */
+  --chalk:#FFFFFF;
+  --smoke:#5C5C5C;       /* secondary text on white */
+  --fog:#B8B8B8;         /* secondary text on asphalt */
+  --line-d:#333333;
+  --line-l:#DADADA;
+  --safety:#2F6BFF;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--ink);color:var(--text);font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px;line-height:1.55}
-a{color:var(--blue)}
-a:hover{color:#8DB8FF}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+body{margin:0;background:var(--chalk);color:var(--asphalt);font-family:"Archivo",system-ui,sans-serif;font-stretch:100%;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--safety);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 
-/* nav */
-.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:16px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700;font-size:22px;letter-spacing:-0.3px}
-.brand span span{color:var(--red)}
-.nav-links{display:flex;gap:22px;flex-wrap:wrap}
-.nav-links a{color:var(--muted);text-decoration:none;font-size:16px}
-.nav-links a:hover{color:var(--text)}
+/* display type: wide, heavy, leaning forward like a car livery */
+.disp{font-stretch:125%;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-0.01em;line-height:0.92;margin:0}
+h2.disp{font-size:clamp(32px,4.2vw,54px);margin-bottom:24px}
+h3{font-stretch:112%;font-weight:800;letter-spacing:-0.01em}
 
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:48px;align-items:center;padding:56px 0 96px}
-.hero h1{font-size:clamp(44px,6.4vw,84px);line-height:0.98;letter-spacing:-2.5px;margin:0 0 24px;font-weight:700}
-.lede{font-size:21px;color:var(--muted);max-width:34ch;margin:0 0 32px}
-.lede strong{color:var(--text);font-weight:500}
-.ctas{display:flex;gap:14px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent}
-.btn-red{background:var(--red);color:#fff}
-.btn-red:hover{background:#ff4d66;color:#fff}
-.btn-ghost{border-color:var(--line);color:var(--text)}
-.btn-ghost:hover{border-color:var(--muted);color:var(--text)}
-.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:16px;color:var(--muted)}
-.facts b{display:block;color:var(--text);font-size:22px;font-weight:700}
+/* checkered strip */
+.checker{height:24px;background-color:var(--chalk);background-image:conic-gradient(var(--asphalt) 25%,transparent 0 50%,var(--asphalt) 0 75%,transparent 0);background-size:24px 24px}
+.checker.sm{height:12px;background-size:12px 12px}
 
-.gauge{width:100%;max-width:440px;justify-self:center}
-.gauge svg{width:100%;height:auto;display:block}
-.g-arc{fill:none;stroke:var(--text);stroke-width:10;stroke-linecap:round}
-.g-red{fill:none;stroke:var(--red);stroke-width:10;stroke-linecap:round}
-.g-tick{stroke:var(--text);stroke-width:4;stroke-linecap:round}
-.g-tick-minor{stroke:#5A6172;stroke-width:2.5;stroke-linecap:round}
-.g-tick-red{stroke:var(--red);stroke-width:4;stroke-linecap:round}
-.g-num,.g-num-red{font:500 20px "Space Grotesk",sans-serif;text-anchor:middle;fill:var(--muted)}
-.g-num-red{fill:var(--red);font-weight:700}
-.needle{transform-origin:200px 200px;transform:rotate(481.5deg);animation:rev 1.6s cubic-bezier(.2,.8,.2,1) .3s both}
-@keyframes rev{0%{transform:rotate(225deg)}70%{transform:rotate(492deg)}100%{transform:rotate(481.5deg)}}
-.g-label{font:500 15px "Space Grotesk",sans-serif;fill:var(--muted);text-anchor:middle}
-@media (prefers-reduced-motion:reduce){.needle{animation:none}html{scroll-behavior:auto}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;font-family:inherit;font-stretch:112%;font-weight:800;font-size:17px;text-decoration:none;border:3px solid var(--asphalt);border-radius:0;cursor:pointer;transform:skewX(-8deg)}
+.btn > span{display:inline-block;transform:skewX(8deg)}
+.btn-dark{background:var(--asphalt);color:var(--signal)}
+.btn-dark:hover{background:#000;color:var(--chalk)}
+.btn-line{background:transparent;color:var(--asphalt)}
+.btn-line:hover{background:var(--asphalt);color:var(--signal)}
+.btn-signal{background:var(--signal);color:var(--asphalt);border-color:var(--signal)}
+.btn-signal:hover{background:var(--chalk);border-color:var(--chalk)}
 
-/* sections */
-section{padding:88px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(32px,4vw,48px);letter-spacing:-1.2px;line-height:1.05;margin:0 0 20px}
-.intro{color:var(--muted);max-width:60ch;margin:0 0 40px}
+/* ---------- nav ---------- */
+.topbar{background:var(--asphalt);color:var(--chalk)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--chalk);text-decoration:none;font-stretch:125%;font-weight:900;font-style:italic;font-size:21px;letter-spacing:-0.01em}
+.brand b{color:var(--signal);font-weight:900}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap}
+.nav-links a{color:var(--fog);text-decoration:none;font-size:15px;font-weight:600;padding:10px 12px}
+.nav-links a:hover{color:var(--signal)}
 
-.rule{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
-.rule p{margin:0 0 16px;color:var(--muted);max-width:52ch}
-.rule p strong{color:var(--text);font-weight:500}
-.grading-h{margin:0 0 6px;font-size:22px;letter-spacing:-0.3px}
-.grading-sub{color:var(--muted);font-size:16px;margin:0 0 10px}
+/* ---------- hero ---------- */
+.hero{background:var(--signal);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr);gap:24px 56px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero-head{grid-column:1 / -1}
+.edition{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;margin:0 0 28px}
+.edition .plate{display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:40px;padding:0 10px;background:var(--chalk);border:3px solid var(--asphalt);font-stretch:125%;font-weight:900;font-style:italic;font-size:22px}
+.hero h1{font-size:clamp(40px,6.1vw,88px)}
+.hero h1 .row{display:block}
+.hero h1 .ai{display:inline-block;background:var(--asphalt);color:var(--signal);padding:0 .12em;margin-left:-.04em}
+.lede{font-size:clamp(19px,1.8vw,22px);max-width:40ch;margin:8px 0 32px;font-weight:500}
+.ctas{display:flex;gap:16px;flex-wrap:wrap;padding-left:6px}
+
+/* start lights */
+.gantry{background:var(--asphalt);color:var(--chalk);padding:24px 22px 22px;box-shadow:10px 10px 0 rgba(0,0,0,.18)}
+.gantry-h{margin:0 0 16px;font-size:14px;font-weight:700;color:var(--fog)}
+.lights{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pod{background:#0D0D0D;border-radius:10px;padding:10px 0;display:grid;gap:10px;justify-items:center}
+.lamp{width:min(44px,70%);aspect-ratio:1;border-radius:50%;background:#2A2A2A;box-shadow:inset 0 -4px 0 rgba(0,0,0,.35)}
+.pod .lamp.top{background:#2A2A2A}
+.lit .pod .lamp.bot{animation:light 4.2s steps(1,end) both}
+.lit .pod:nth-child(1) .lamp.bot{animation-name:l1}
+.lit .pod:nth-child(2) .lamp.bot{animation-name:l2}
+.lit .pod:nth-child(3) .lamp.bot{animation-name:l3}
+.lit .pod:nth-child(4) .lamp.bot{animation-name:l4}
+.lit .pod:nth-child(5) .lamp.bot{animation-name:l5}
+@keyframes l1{0%{background:#2A2A2A}12%{background:var(--kerb);box-shadow:0 0 18px var(--kerb)}80%{background:#2A2A2A;box-shadow:none}}
+@keyframes l2{0%{background:#2A2A2A}26%{background:var(--kerb);box-shadow:0 0 18px var(--kerb)}80%{background:#2A2A2A;box-shadow:none}}
+@keyframes l3{0%{background:#2A2A2A}40%{background:var(--kerb);box-shadow:0 0 18px var(--kerb)}80%{background:#2A2A2A;box-shadow:none}}
+@keyframes l4{0%{background:#2A2A2A}54%{background:var(--kerb);box-shadow:0 0 18px var(--kerb)}80%{background:#2A2A2A;box-shadow:none}}
+@keyframes l5{0%{background:#2A2A2A}68%{background:var(--kerb);box-shadow:0 0 18px var(--kerb)}80%{background:#2A2A2A;box-shadow:none}}
+.go{margin:18px 0 0;font-stretch:125%;font-weight:900;font-style:italic;font-size:19px;line-height:1.1;text-transform:uppercase;color:var(--signal)}
+.countdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 0;padding:16px 0 0;border-top:1px solid var(--line-d)}
+.countdown div{font-size:13px;color:var(--fog);font-weight:600}
+.countdown b{display:block;font-stretch:125%;font-weight:900;font-size:34px;line-height:1;color:var(--chalk);font-variant-numeric:tabular-nums}
+
+/* spec strip */
+.specs{background:var(--asphalt);color:var(--chalk)}
+.specs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.specs li{padding:26px 24px 26px 0;border-right:1px solid var(--line-d);margin-right:24px;font-size:15px;color:var(--fog)}
+.specs li:last-child{border-right:0;margin-right:0}
+.specs li b{display:block;font-stretch:125%;font-weight:900;font-style:italic;font-size:clamp(26px,3vw,36px);line-height:1.05;color:var(--signal);margin-bottom:4px}
+
+/* ---------- sections ---------- */
+section{padding:96px 0}
+.dark{background:var(--asphalt);color:var(--chalk)}
+.yellow{background:var(--signal);color:var(--asphalt)}
+.intro{max-width:60ch;margin:0 0 44px;color:var(--smoke)}
+.dark .intro{color:var(--fog)}
+
+/* rules */
+.rule{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr);gap:64px;align-items:start}
+.rule p{margin:0 0 16px;color:var(--fog);max-width:54ch}
+.rule p strong{color:var(--chalk);font-weight:700}
+.struck{position:relative;display:inline-block}
+.struck::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:.14em;background:var(--kerb);transform:rotate(-4deg)}
+.telemetry{border:1px solid var(--line-d);padding:28px}
+.telemetry h3{margin:0 0 4px;font-size:22px}
+.telemetry .sub{margin:0 0 18px;color:var(--fog);font-size:16px}
 .weights{list-style:none;margin:0;padding:0}
-.weights li{display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
-.weights li .bar{grid-column:1 / -1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-.weights li .bar i{display:block;height:100%;background:var(--muted)}
-.weights li.ai .bar i{background:var(--blue)}
-.weights li.ai{color:var(--blue)}
+.weights li{display:grid;grid-template-columns:1fr auto;gap:8px 12px;padding:14px 0;border-top:1px solid var(--line-d);font-size:17px;font-weight:600}
+.weights li .pct{font-stretch:125%;font-weight:900;font-style:italic;font-variant-numeric:tabular-nums}
+.weights .bar{grid-column:1 / -1;height:10px;background:#2B2B2B;transform:skewX(-20deg)}
+.weights .bar i{display:block;height:100%;background:var(--chalk)}
+.weights li.ai{color:var(--signal)}
+.weights li.ai .bar i{background:var(--signal)}
 
-.prizes{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px}
-.podium{list-style:none;margin:0;padding:0}
-.podium li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
-.podium .amt{font-size:clamp(28px,3.4vw,40px);font-weight:700;letter-spacing:-1px}
-.podium li:first-child .amt{color:var(--red);font-size:clamp(40px,5vw,60px)}
-.podium .what{font-size:18px}
-.podium .what small{display:block;color:var(--muted);font-size:15px}
-.note{color:var(--muted);font-size:16px}
-.prize-aside{margin-top:72px;font-size:22px;line-height:1.4}
-.prize-aside strong{color:var(--blue);font-weight:700}
-.partner-prize{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
-.partner-prize a{display:inline-block}
-.partner-prize img{display:block;height:28px;width:auto}
-.partner-prize p{margin:14px 0 0;font-size:18px;line-height:1.45}
-.partners{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
-.partners p{margin:0;color:var(--muted);font-size:16px}
-.partners img{display:block;height:26px;width:auto}
-@media (max-width:880px){.prize-aside{margin-top:0}}
+/* prizes */
+.prizes-top{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:48px}
+.prizes-top .intro{margin:0}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:12px;max-width:880px;margin:0 auto}
+.step{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;color:var(--chalk);background:var(--asphalt);padding:22px 12px}
+.step .pos{font-stretch:125%;font-weight:900;font-style:italic;font-size:clamp(40px,6vw,76px);line-height:.9}
+.step .amt{font-stretch:125%;font-weight:900;font-size:clamp(24px,3vw,38px);line-height:1;margin-top:10px}
+.step .lbl{font-size:14px;color:var(--fog);margin-top:6px;font-weight:600}
+.step.p1{min-height:300px;background:var(--signal);color:var(--asphalt);border:3px solid var(--asphalt)}
+.step.p1 .lbl{color:var(--asphalt)}
+.step.p2{min-height:230px}
+.step.p3{min-height:180px}
+.podium-base{max-width:880px;margin:0 auto;height:14px;background:var(--asphalt)}
+.extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:56px;max-width:880px;margin-left:auto;margin-right:auto}
+.extra{border-top:3px solid var(--asphalt);padding-top:16px}
+.extra h3{margin:0 0 8px;font-size:21px}
+.extra p{margin:0;color:var(--smoke);font-size:16px}
+.extra img{display:block;height:26px;width:auto;margin-bottom:12px;filter:invert(1)}
+.note{color:var(--smoke);font-size:15px;margin:36px auto 0;max-width:880px}
 
-.tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.track{border-top:3px solid var(--line);padding-top:18px}
-.track h3{margin:0 0 8px;font-size:20px;letter-spacing:-0.3px}
-.track p{margin:0;color:var(--muted);font-size:16px}
-.track.health{border-color:#FF2E4D}
-.track.energy{border-color:#FFB020}
-.track.safety{border-color:var(--blue)}
-.track.open{border-color:#8A90A0}
+/* tracks */
+.tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.track{position:relative;background:#222;padding:28px 22px 26px;min-height:230px;overflow:hidden}
+.track::before{content:"";position:absolute;left:0;top:0;right:0;height:10px;background:var(--c)}
+.track::after{content:"";position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;background:var(--c);opacity:.14;transform:skewX(-20deg)}
+.track .num{font-stretch:125%;font-weight:900;font-style:italic;font-size:44px;line-height:1;color:var(--c);margin:8px 0 14px}
+.track h3{margin:0 0 8px;font-size:21px;color:var(--chalk)}
+.track p{margin:0;color:var(--fog);font-size:16px;position:relative}
+.track.health{--c:#FF4D63}
+.track.energy{--c:var(--signal)}
+.track.safety{--c:#5C8DFF}
+.track.open{--c:var(--chalk)}
 
-.schedule{list-style:none;margin:0;padding:0;counter-reset:s}
-.schedule li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
-.schedule time{font-weight:700}
-.schedule p{margin:0;color:var(--muted)}
-.schedule p strong{color:var(--text);font-weight:500}
+/* schedule: timing tower */
+.tower{list-style:none;margin:0;padding:0;border-top:3px solid var(--asphalt)}
+.tower li{display:grid;grid-template-columns:64px 220px minmax(0,1fr);gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line-l)}
+.tower .p{font-stretch:125%;font-weight:900;font-style:italic;font-size:28px;line-height:1}
+.tower li:last-child .p{color:var(--asphalt);background:var(--signal);display:inline-block;padding:2px 8px;justify-self:start}
+.tower time{font-weight:800;font-stretch:112%}
+.tower p{margin:0;color:var(--smoke)}
+.tower p strong{color:var(--asphalt);font-weight:800;font-stretch:112%}
 
-.faq details{border-bottom:1px solid var(--line);padding:6px 0}
-.faq summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;font-size:19px;font-weight:500;position:relative}
+/* faq */
+.faq-grid{display:grid;grid-template-columns:minmax(0,0.7fr) minmax(0,1.3fr);gap:64px;align-items:start}
+.faq details{border-bottom:1px solid var(--line-l)}
+.faq details:first-child{border-top:3px solid var(--asphalt)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 44px 20px 0;font-size:19px;font-weight:700;position:relative}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:26px;color:var(--muted);transition:transform .2s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{margin:0 0 18px;color:var(--muted);max-width:68ch}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;margin-top:-10px;border-right:3px solid var(--asphalt);border-bottom:3px solid var(--asphalt);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(225deg);margin-top:-2px}
+.faq details p{margin:0 0 20px;color:var(--smoke);max-width:64ch}
 
-.sponsor{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
-.sponsor p{margin:0;color:var(--muted);max-width:56ch}
-
-.signup{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
-.signup > div > p{color:var(--muted);max-width:44ch;margin:0}
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+/* signup */
+.signup{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.signup-copy p{max-width:42ch;margin:0;font-weight:500}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;background:var(--chalk);border:3px solid var(--asphalt);padding:28px;box-shadow:10px 10px 0 var(--asphalt)}
 .field{display:flex;flex-direction:column;gap:6px}
 .field.full{grid-column:1 / -1}
-.field label{font-size:15px;font-weight:500}
-.field .opt{color:var(--muted);font-weight:400}
-.field input,.field select{font:inherit;font-size:17px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:50px;width:100%}
-.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
-.field input:focus,.field select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(91,155,255,.25)}
-.check{grid-column:1 / -1;display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--muted)}
-.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--red);flex:none}
+.field label{font-size:15px;font-weight:700}
+.field .opt{color:var(--smoke);font-weight:500}
+.field input,.field select{font:inherit;font-size:17px;color:var(--asphalt);background:#F5F5F5;border:2px solid #8A8A8A;border-radius:0;padding:12px 14px;min-height:52px;width:100%}
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--asphalt) 50%),linear-gradient(135deg,var(--asphalt) 50%,transparent 50%);background-position:calc(100% - 20px) 23px,calc(100% - 15px) 23px;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
+.field input:focus,.field select:focus{outline:none;border-color:var(--asphalt);box-shadow:0 0 0 3px var(--signal)}
+.check{grid-column:1 / -1;display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--asphalt)}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--asphalt);flex:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.form .btn{grid-column:1 / -1;justify-self:start;border:0;cursor:pointer;font-family:inherit}
+.form .btn{grid-column:1 / -1;justify-self:start;margin-left:6px}
 .form .btn[disabled]{opacity:.6;cursor:wait}
-.form-status{grid-column:1 / -1;margin:0;font-size:16px;min-height:1.5em}
-.form-status.ok{color:#5BD08A}
-.form-status.err{color:#FF7A8C}
-.form-fine{grid-column:1 / -1;margin:0;font-size:14px;color:var(--muted)}
-@media (max-width:880px){.signup{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:520px){.form{grid-template-columns:minmax(0,1fr)}}
+.form-status{grid-column:1 / -1;margin:0;font-size:16px;min-height:1.5em;font-weight:600}
+.form-status.ok{color:#11733B}
+.form-status.err{color:#B00012}
+.form-fine{grid-column:1 / -1;margin:0;font-size:14px;color:var(--smoke)}
 
-.about{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
-.about-body p{color:var(--muted);margin:0 0 16px;max-width:60ch}
-.about-body p strong{color:var(--text);font-weight:500}
-@media (max-width:880px){.about{grid-template-columns:minmax(0,1fr)}}
-footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--muted);font-size:15px}
-footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
-footer .social{display:flex;gap:20px}
-footer a{color:var(--muted)}
-footer a:hover{color:var(--text)}
+/* about + sponsor */
+.about{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+.about-body p{color:var(--smoke);margin:0 0 16px;max-width:60ch}
+.about-body p strong{color:var(--asphalt);font-weight:800}
+.sponsor{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr);gap:48px;align-items:end}
+.sponsor p{margin:0;color:var(--fog);max-width:56ch}
+.sponsor .ctas{justify-content:flex-end}
+.partners{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:56px;padding-top:28px;border-top:1px solid var(--line-d)}
+.partners p{margin:0;color:var(--fog);font-size:15px;font-weight:600}
+.partners .logo{display:inline-flex;padding:8px 0}
+.partners img{display:block;height:24px;width:auto}
 
-@media (max-width:880px){
-  .hero,.rule,.prizes{grid-template-columns:minmax(0,1fr)}
-  .hero{padding-top:24px}
-  .gauge{max-width:320px;order:-1}
-  .tracks{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .schedule li{grid-template-columns:minmax(0,1fr);gap:4px}
+footer{background:#000;color:var(--fog);font-size:15px}
+footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;padding:36px 0 44px}
+footer .social{display:flex;gap:6px;flex-wrap:wrap}
+footer a{color:var(--fog);padding:8px 8px}
+footer a:hover{color:var(--signal)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .lit .pod .lamp.bot{animation:none}
+  .faq summary::after{transition:none}
 }
-@media (max-width:520px){
+
+@media (max-width:960px){
+  .hero .wrap,.rule,.signup,.about,.faq-grid,.sponsor{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{gap:36px;padding-top:40px}
+  .gantry{max-width:460px}
+  .specs ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .specs li:nth-child(2){border-right:0;margin-right:0}
+  .specs li:nth-child(-n+2){border-bottom:1px solid var(--line-d)}
+  .tracks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .extras{grid-template-columns:minmax(0,1fr)}
+  .tower li{grid-template-columns:52px minmax(0,1fr);gap:4px 16px}
+  .tower li p{grid-column:2}
+  .sponsor .ctas{justify-content:flex-start}
+  .faq-grid,.rule{gap:40px}
+}
+@media (max-width:600px){
   body{font-size:17px}
-  .tracks{grid-template-columns:minmax(0,1fr)}
+  section{padding:68px 0}
   .nav-links{display:none}
-  section{padding:64px 0}
+  .tracks{grid-template-columns:minmax(0,1fr)}
+  .track{min-height:0}
+  .podium{grid-template-columns:minmax(0,1fr);gap:10px}
+  .step{min-height:0 !important;flex-direction:row;justify-content:space-between;align-items:center;text-align:left;padding:18px 20px}
+  .step .amt{margin:0}
+  .step.p1{order:-1}
+  .step .lbl{display:none}
+  .podium-base{display:none}
+  .form{grid-template-columns:minmax(0,1fr);padding:20px;box-shadow:6px 6px 0 var(--asphalt)}
+  .specs li{padding:20px 12px 20px 0;margin-right:12px}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="nav">
+<header class="topbar">
+  <div class="wrap nav">
     <a class="brand" href="#top" aria-label="HackOverdrive home">
-      <svg width="32" height="32" viewBox="0 0 120 120" aria-hidden="true"><path d="M28.9 95.1 A44 44 0 1 1 91.1 95.1" fill="none" stroke="#F2F3F5" stroke-width="11" stroke-linecap="round"/><path d="M101.3 49 A44 44 0 0 1 91.1 95.1" fill="none" stroke="#FF2E4D" stroke-width="11" stroke-linecap="round"/><line x1="60" y1="64" x2="95.7" y2="77" stroke="#FF2E4D" stroke-width="9" stroke-linecap="round"/><circle cx="60" cy="64" r="9" fill="#F2F3F5"/></svg>
-      <span>Hack<span>Overdrive</span></span>
+      <svg width="30" height="30" viewBox="0 0 120 120" aria-hidden="true"><path d="M28.9 95.1 A44 44 0 1 1 91.1 95.1" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/><path d="M101.3 49 A44 44 0 0 1 91.1 95.1" fill="none" stroke="#FFD60A" stroke-width="11" stroke-linecap="round"/><line x1="60" y1="64" x2="95.7" y2="77" stroke="#FFD60A" stroke-width="9" stroke-linecap="round"/><circle cx="60" cy="64" r="9" fill="#FFFFFF"/></svg>
+      <span>Hack<b>Overdrive</b></span>
     </a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#rules">How it works</a>
       <a href="#prizes">Prizes</a>
+      <a href="#tracks">Tracks</a>
       <a href="#schedule">Schedule</a>
       <a href="#faq">FAQ</a>
-      <a href="#about">About</a>
       <a href="#sponsor">Sponsor</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main id="top">
-    <div class="hero">
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-head">
+        <p class="edition"><span class="plate">01</span> The first HackOverdrive · April 2–4, 2027</p>
+        <h1 class="disp"><span class="row">Build anything.</span><span class="row">Use <span class="ai">any AI.</span></span></h1>
+      </div>
       <div>
-        <h1>Build anything. Use any AI.</h1>
-        <p class="lede">HackOverdrive is a free, 48-hour online hackathon for U.S. high schoolers. <strong>April 2–4, 2027.</strong> ChatGPT, Claude, Cursor, all of it: allowed and encouraged.</p>
+        <p class="lede">A free, 48-hour online hackathon for U.S. high schoolers. ChatGPT, Claude, Cursor, all of it: allowed and encouraged.</p>
         <div class="ctas">
-          <a class="btn btn-red" href="#signup" id="notify">Get notified when registration opens</a>
-          <a class="btn btn-ghost" href="https://discord.gg/Jkevar4zS5" target="_blank" rel="noopener">Join the Discord</a>
-        </div>
-        <div class="facts">
-          <div><b>$13,500</b>in projected cash prizes</div>
-          <div><b>48 hours</b>online, from anywhere</div>
-          <div><b>Free</b>for every student</div>
+          <a class="btn btn-dark" href="#signup" id="notify"><span>Get notified when registration opens</span></a>
+          <a class="btn btn-line" href="https://discord.gg/Jkevar4zS5" target="_blank" rel="noopener"><span>Join the Discord</span></a>
         </div>
       </div>
-      <div class="gauge">
-        <svg viewBox="0 0 400 380" role="img" aria-label="A tachometer with its needle in the redline">
-<path d="M81.2 318.8 A168 168 0 1 1 364.8 232.8" class="g-arc"/>
-<path d="M364.8 232.8 A168 168 0 0 1 318.8 318.8" class="g-red"/>
-<line x1="91.1" y1="308.9" x2="105.2" y2="294.8" class="g-tick"/>
-<text x="122.2" y="284.8" class="g-num">0</text>
-<line x1="76.3" y1="291.7" x2="84.3" y2="285.8" class="g-tick-minor"/>
-<line x1="64.2" y1="272.6" x2="73.0" y2="267.9" class="g-tick-minor"/>
-<line x1="55.0" y1="251.9" x2="64.4" y2="248.5" class="g-tick-minor"/>
-<line x1="49.0" y1="230.0" x2="68.6" y2="226.1" class="g-tick"/>
-<text x="92.1" y="228.5" class="g-num">1</text>
-<line x1="46.2" y1="207.6" x2="56.2" y2="207.1" class="g-tick-minor"/>
-<line x1="46.7" y1="184.9" x2="56.7" y2="185.9" class="g-tick-minor"/>
-<line x1="50.6" y1="162.6" x2="60.3" y2="165.0" class="g-tick-minor"/>
-<line x1="57.7" y1="141.1" x2="76.2" y2="148.7" class="g-tick"/>
-<text x="98.4" y="164.9" class="g-num">2</text>
-<line x1="67.9" y1="120.8" x2="76.5" y2="126.0" class="g-tick-minor"/>
-<line x1="81.0" y1="102.3" x2="88.7" y2="108.6" class="g-tick-minor"/>
-<line x1="96.6" y1="85.9" x2="103.3" y2="93.3" class="g-tick-minor"/>
-<line x1="114.4" y1="72.0" x2="125.6" y2="88.6" class="g-tick"/>
-<text x="138.9" y="115.5" class="g-num">3</text>
-<line x1="134.2" y1="60.8" x2="138.4" y2="69.8" class="g-tick-minor"/>
-<line x1="155.3" y1="52.6" x2="158.2" y2="62.2" class="g-tick-minor"/>
-<line x1="177.4" y1="47.7" x2="178.9" y2="57.6" class="g-tick-minor"/>
-<line x1="200.0" y1="46.0" x2="200.0" y2="66.0" class="g-tick"/>
-<text x="200.0" y="97.0" class="g-num">4</text>
-<line x1="222.6" y1="47.7" x2="221.1" y2="57.6" class="g-tick-minor"/>
-<line x1="244.7" y1="52.6" x2="241.8" y2="62.2" class="g-tick-minor"/>
-<line x1="265.8" y1="60.8" x2="261.6" y2="69.8" class="g-tick-minor"/>
-<line x1="285.6" y1="72.0" x2="274.4" y2="88.6" class="g-tick"/>
-<text x="261.1" y="115.5" class="g-num">5</text>
-<line x1="303.4" y1="85.9" x2="296.7" y2="93.3" class="g-tick-minor"/>
-<line x1="319.0" y1="102.3" x2="311.3" y2="108.6" class="g-tick-minor"/>
-<line x1="332.1" y1="120.8" x2="323.5" y2="126.0" class="g-tick-minor"/>
-<line x1="342.3" y1="141.1" x2="323.8" y2="148.7" class="g-tick"/>
-<text x="301.6" y="164.9" class="g-num">6</text>
-<line x1="349.4" y1="162.6" x2="339.7" y2="165.0" class="g-tick-minor"/>
-<line x1="353.3" y1="184.9" x2="343.3" y2="185.9" class="g-tick-minor"/>
-<line x1="353.8" y1="207.6" x2="343.8" y2="207.1" class="g-tick-minor"/>
-<line x1="351.0" y1="230.0" x2="331.4" y2="226.1" class="g-tick-red"/>
-<text x="307.9" y="228.5" class="g-num-red">7</text>
-<line x1="345.0" y1="251.9" x2="335.6" y2="248.5" class="g-tick-red"/>
-<line x1="335.8" y1="272.6" x2="327.0" y2="267.9" class="g-tick-red"/>
-<line x1="323.7" y1="291.7" x2="315.7" y2="285.8" class="g-tick-red"/>
-<line x1="308.9" y1="308.9" x2="294.8" y2="294.8" class="g-tick-red"/>
-<text x="277.8" y="284.8" class="g-num-red">8</text>
-
-          <g class="needle"><line x1="200" y1="214" x2="200" y2="66" stroke="#FF2E4D" stroke-width="7" stroke-linecap="round"/></g>
-          <circle cx="200" cy="200" r="15" fill="#F2F3F5"/>
-          <text x="200" y="300" class="g-label">× 1000 ideas / min</text>
-        </svg>
+      <div class="gantry" id="gantry">
+        <p class="gantry-h">Kickoff countdown</p>
+        <div class="lights" aria-hidden="true">
+          <div class="pod"><i class="lamp top"></i><i class="lamp bot"></i></div>
+          <div class="pod"><i class="lamp top"></i><i class="lamp bot"></i></div>
+          <div class="pod"><i class="lamp top"></i><i class="lamp bot"></i></div>
+          <div class="pod"><i class="lamp top"></i><i class="lamp bot"></i></div>
+          <div class="pod"><i class="lamp top"></i><i class="lamp bot"></i></div>
+        </div>
+        <p class="go">Lights out April 2, 6 pm CT</p>
+        <div class="countdown" id="countdown" aria-live="off">
+          <div><b id="cd-d">--</b>days</div>
+          <div><b id="cd-h">--</b>hours</div>
+          <div><b id="cd-m">--</b>minutes</div>
+        </div>
       </div>
     </div>
+    <div class="checker" aria-hidden="true"></div>
+  </div>
 
-    <section id="rules" aria-labelledby="rules-h">
-      <div class="rule">
-        <div>
-          <h2 id="rules-h">The one rule most hackathons have? Gone.</h2>
-          <p>Most hackathons ban AI or pretend it doesn't exist. Here, <strong>every AI tool is allowed</strong>, and knowing how to direct it well is part of what gets judged.</p>
-          <p>Start from zero at kickoff, build for 48 hours in teams of 1–4, and submit a demo video and a public GitHub repo. Every team also explains how they used AI, including one moment it got something wrong and how they fixed it.</p>
-          <p>Finalists demo live on Zoom and answer judges' questions.</p>
-        </div>
-        <div>
-          <h3 class="grading-h" id="grading-h">How projects are graded</h3>
-          <p class="grading-sub">Every project is scored on these five criteria, weighted like this.</p>
-          <ul class="weights" aria-labelledby="grading-h">
-            <li><span>Impact</span><span>25%</span><span class="bar"><i style="width:25%"></i></span></li>
-            <li><span>Technical execution</span><span>25%</span><span class="bar"><i style="width:25%"></i></span></li>
-            <li><span>Creativity</span><span>20%</span><span class="bar"><i style="width:20%"></i></span></li>
-            <li class="ai"><span>Use of AI</span><span>15%</span><span class="bar"><i style="width:15%"></i></span></li>
-            <li><span>Presentation</span><span>15%</span><span class="bar"><i style="width:15%"></i></span></li>
-          </ul>
-        </div>
+  <div class="specs">
+    <div class="wrap">
+      <ul>
+        <li><b>$13,500</b>in projected cash prizes</li>
+        <li><b>48 hours</b>online, from anywhere</li>
+        <li><b>1–4</b>people per team</li>
+        <li><b>Free</b>for every student</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="rules" class="dark" aria-labelledby="rules-h">
+    <div class="wrap rule">
+      <div>
+        <h2 class="disp" id="rules-h">The one rule most hackathons have? <span class="struck">Gone.</span></h2>
+        <p>Most hackathons ban AI or pretend it doesn't exist. Here, <strong>every AI tool is allowed</strong>, and knowing how to direct it well is part of what gets judged.</p>
+        <p>Start from zero at kickoff, build for 48 hours in teams of 1–4, and submit a demo video and a public GitHub repo. Every team also explains how they used AI, including one moment it got something wrong and how they fixed it.</p>
+        <p>Finalists demo live on Zoom and answer judges' questions.</p>
       </div>
-    </section>
-
-    <section id="prizes" aria-labelledby="prizes-h">
-      <div class="prizes">
-        <div>
-          <h2 id="prizes-h">Real cash, plus credits.</h2>
-          <ul class="podium">
-            <li><span class="what">1st place</span><span class="amt">$5,000</span></li>
-            <li><span class="what">2nd place</span><span class="amt">$2,500</span></li>
-            <li><span class="what">3rd place</span><span class="amt">$1,500</span></li>
-            <li><span class="what">Each track<small>Health, Energy &amp; Climate, and Safety &amp; Security</small></span><span class="amt">$1,500</span></li>
-          </ul>
-        </div>
-        <div>
-          <p class="intro prize-aside"><strong>Plus API credits</strong> from AI partners, on top of the cash.</p>
-          <div class="partner-prize">
-            <a href="https://codecrafters.io" target="_blank" rel="noopener"><img src="codecrafters-logo.svg" alt="CodeCrafters" width="219" height="28"></a>
-            <p>Every member of the top three teams also gets CodeCrafters VIP: 2 years for 1st, 1 year for 2nd and 6 months for 3rd.</p>
-          </div>
-          <p class="note">Projected amounts, based on a $13,500 prize goal. Final amounts are announced as sponsors confirm. A team can win one of the three main prizes, and track prizes stack on top.</p>
-        </div>
+      <div class="telemetry">
+        <h3 id="grading-h">How projects are graded</h3>
+        <p class="sub">Every project is scored on these five criteria, weighted like this.</p>
+        <ul class="weights" aria-labelledby="grading-h">
+          <li><span>Impact</span><span class="pct">25%</span><span class="bar"><i style="width:100%"></i></span></li>
+          <li><span>Technical execution</span><span class="pct">25%</span><span class="bar"><i style="width:100%"></i></span></li>
+          <li><span>Creativity</span><span class="pct">20%</span><span class="bar"><i style="width:80%"></i></span></li>
+          <li class="ai"><span>Use of AI</span><span class="pct">15%</span><span class="bar"><i style="width:60%"></i></span></li>
+          <li><span>Presentation</span><span class="pct">15%</span><span class="bar"><i style="width:60%"></i></span></li>
+        </ul>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="tracks" aria-labelledby="tracks-h">
-      <h2 id="tracks-h">Pick a track, or don't.</h2>
+  <section id="prizes" aria-labelledby="prizes-h">
+    <div class="wrap">
+      <div class="prizes-top">
+        <h2 class="disp" id="prizes-h">Real cash on the podium.</h2>
+        <p class="intro">Plus API credits from AI partners, on top of the cash.</p>
+      </div>
+      <div class="podium">
+        <div class="step p2"><span class="pos">2</span><span class="amt">$2,500</span><span class="lbl">2nd place</span></div>
+        <div class="step p1"><span class="pos">1</span><span class="amt">$5,000</span><span class="lbl">1st place</span></div>
+        <div class="step p3"><span class="pos">3</span><span class="amt">$1,500</span><span class="lbl">3rd place</span></div>
+      </div>
+      <div class="podium-base" aria-hidden="true"></div>
+      <div class="extras">
+        <div class="extra"><h3>$1,500 per track</h3><p>For the best project in Health, Energy &amp; Climate, and Safety &amp; Security. Track prizes stack on top of the main prizes.</p></div>
+        <div class="extra"><a href="https://codecrafters.io" target="_blank" rel="noopener"><img src="codecrafters-logo.svg" alt="CodeCrafters" width="203" height="26"></a><p>Every member of the top three teams gets CodeCrafters VIP: 2 years for 1st, 1 year for 2nd and 6 months for 3rd.</p></div>
+      </div>
+      <p class="note">Projected amounts, based on a $13,500 prize goal. Final amounts are announced as sponsors confirm. A team can win one of the three main prizes, and track prizes stack on top.</p>
+    </div>
+  </section>
+
+  <section id="tracks" class="dark" aria-labelledby="tracks-h">
+    <div class="wrap">
+      <h2 class="disp" id="tracks-h">Pick a track, or don't.</h2>
       <p class="intro">Tracks are optional. Every project competes for the main prizes no matter what it's about.</p>
       <div class="tracks">
-        <div class="track health"><h3>AI for Health</h3><p>Symptom checkers, fall-risk screening, medication reminders, mental-health tools.</p></div>
-        <div class="track energy"><h3>AI for Energy &amp; Climate</h3><p>Energy-use optimizers, flood and storm alerts, emissions trackers.</p></div>
-        <div class="track safety"><h3>AI for Safety &amp; Security</h3><p>Scam and phishing detectors, deepfake spotting, privacy tools. Defensive projects only.</p></div>
-        <div class="track open"><h3>Open</h3><p>Anything else you want to build. No theme required.</p></div>
+        <div class="track health"><div class="num" aria-hidden="true">01</div><h3>AI for Health</h3><p>Symptom checkers, fall-risk screening, medication reminders, mental-health tools.</p></div>
+        <div class="track energy"><div class="num" aria-hidden="true">02</div><h3>AI for Energy &amp; Climate</h3><p>Energy-use optimizers, flood and storm alerts, emissions trackers.</p></div>
+        <div class="track safety"><div class="num" aria-hidden="true">03</div><h3>AI for Safety &amp; Security</h3><p>Scam and phishing detectors, deepfake spotting, privacy tools. Defensive projects only.</p></div>
+        <div class="track open"><div class="num" aria-hidden="true">04</div><h3>Open</h3><p>Anything else you want to build. No theme required.</p></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="schedule" aria-labelledby="schedule-h">
-      <h2 id="schedule-h">Schedule</h2>
+  <section id="schedule" aria-labelledby="schedule-h">
+    <div class="wrap">
+      <h2 class="disp" id="schedule-h">Race weekend</h2>
       <p class="intro">All times Central. Workshops and the livestream happen on Discord, Zoom and YouTube.</p>
-      <ol class="schedule">
-        <li><time datetime="2027-04-02T18:00-05:00">Fri, April 2 · 6 pm</time><p><strong>Kickoff livestream.</strong> Rules, tracks, team matching. Hacking starts.</p></li>
-        <li><time datetime="2027-04-03">Sat, April 3</time><p><strong>Workshops and mentor hours.</strong> Building AI agents, shipping fast, making a great demo video.</p></li>
-        <li><time datetime="2027-04-04T18:00-05:00">Sun, April 4 · 6 pm</time><p><strong>Submissions due</strong> on Devpost.</p></li>
-        <li><time datetime="2027-04-11">Sun, April 11</time><p><strong>Finals livestream.</strong> Finalists demo live and winners are announced.</p></li>
+      <ol class="tower">
+        <li><span class="p" aria-hidden="true">01</span><time datetime="2027-04-02T18:00-05:00">Fri, April 2 · 6 pm</time><p><strong>Lights out: kickoff livestream.</strong> Rules, tracks, team matching. Hacking starts.</p></li>
+        <li><span class="p" aria-hidden="true">02</span><time datetime="2027-04-03">Sat, April 3</time><p><strong>Workshops and mentor hours.</strong> Building AI agents, shipping fast, making a great demo video.</p></li>
+        <li><span class="p" aria-hidden="true">03</span><time datetime="2027-04-04T18:00-05:00">Sun, April 4 · 6 pm</time><p><strong>Checkered flag: submissions due</strong> on Devpost.</p></li>
+        <li><span class="p" aria-hidden="true">04</span><time datetime="2027-04-11">Sun, April 11</time><p><strong>Podium: finals livestream.</strong> Finalists demo live and winners are announced.</p></li>
       </ol>
-    </section>
+    </div>
+  </section>
 
-    <section id="faq" aria-labelledby="faq-h">
-      <h2 id="faq-h">FAQ</h2>
+  <div class="checker sm" aria-hidden="true"></div>
+
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="wrap faq-grid">
+      <h2 class="disp" id="faq-h">FAQ</h2>
       <div class="faq">
         <details><summary>Who can participate?</summary><p>Any high school student in the U.S., ages 13–18. A parent or guardian confirms by email when you register.</p></details>
         <details><summary>Does it cost anything?</summary><p>No. HackOverdrive is completely free.</p></details>
@@ -334,72 +401,93 @@ footer a:hover{color:var(--text)}
         <details><summary>How big can teams be?</summary><p>1 to 4 people. Solo builders are welcome, and you can find a team on Discord.</p></details>
         <details><summary>How are prizes paid?</summary><p>Prizes are split equally among team members and paid by check or bank transfer after the event.</p></details>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="signup" aria-labelledby="signup-h">
-      <div class="signup">
-        <div>
-          <h2 id="signup-h">Get notified when registration opens</h2>
-          <p>Registration opens in January. Leave your email and you'll get a message the day it opens, plus updates on prizes, judges and workshops.</p>
-        </div>
-        <form class="form" id="signup-form" novalidate>
-          <div class="field"><label for="f-first">First name</label><input id="f-first" name="first_name" autocomplete="given-name" required maxlength="60"></div>
-          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120"></div>
-          <div class="field full"><label for="f-school">School <span class="opt">(optional)</span></label><input id="f-school" name="school" autocomplete="organization" maxlength="120"></div>
-          <div class="field"><label for="f-grade">Grade <span class="opt">(optional)</span></label>
-            <select id="f-grade" name="grade"><option value="">Choose one</option><option>9th</option><option>10th</option><option>11th</option><option>12th</option></select></div>
-          <div class="field"><label for="f-state">State <span class="opt">(optional)</span></label>
-            <select id="f-state" name="state"><option value="">Choose one</option></select></div>
-          <div class="field full"><label for="f-heard">How did you hear about HackOverdrive? <span class="opt">(optional)</span></label>
-            <select id="f-heard" name="heard"><option value="">Choose one</option><option>Instagram</option><option>TikTok</option><option>Discord</option><option>A friend</option><option>A teacher or club</option><option>Hack Club</option><option>Search</option><option>Other</option></select></div>
-          <div class="hp" aria-hidden="true"><label for="f-trap">Leave this empty</label><input id="f-trap" name="ho_trap" type="text" tabindex="-1" autocomplete="one-time-code"></div>
-          <label class="check"><input type="checkbox" name="eligible" value="yes" required> I'm a U.S. high school student and at least 13 years old.</label>
-          <button class="btn btn-red" type="submit">Notify me</button>
-          <p class="form-status" id="signup-status" role="status" aria-live="polite"></p>
-          <p class="form-fine">Used only to send HackOverdrive updates. See the <a href="/privacy.html">privacy policy</a>.</p>
-        </form>
+  <section id="signup" class="yellow" aria-labelledby="signup-h">
+    <div class="wrap signup">
+      <div class="signup-copy">
+        <h2 class="disp" id="signup-h">Get on the grid.</h2>
+        <p>Registration opens in January. Leave your email and you'll get a message the day it opens, plus updates on prizes, judges and workshops.</p>
       </div>
-    </section>
+      <form class="form" id="signup-form" novalidate>
+        <div class="field"><label for="f-first">First name</label><input id="f-first" name="first_name" autocomplete="given-name" required maxlength="60"></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120"></div>
+        <div class="field full"><label for="f-school">School <span class="opt">(optional)</span></label><input id="f-school" name="school" autocomplete="organization" maxlength="120"></div>
+        <div class="field"><label for="f-grade">Grade <span class="opt">(optional)</span></label>
+          <select id="f-grade" name="grade"><option value="">Choose one</option><option>9th</option><option>10th</option><option>11th</option><option>12th</option></select></div>
+        <div class="field"><label for="f-state">State <span class="opt">(optional)</span></label>
+          <select id="f-state" name="state"><option value="">Choose one</option></select></div>
+        <div class="field full"><label for="f-heard">How did you hear about HackOverdrive? <span class="opt">(optional)</span></label>
+          <select id="f-heard" name="heard"><option value="">Choose one</option><option>Instagram</option><option>TikTok</option><option>Discord</option><option>A friend</option><option>A teacher or club</option><option>Hack Club</option><option>Search</option><option>Other</option></select></div>
+        <div class="hp" aria-hidden="true"><label for="f-trap">Leave this empty</label><input id="f-trap" name="ho_trap" type="text" tabindex="-1" autocomplete="one-time-code"></div>
+        <label class="check"><input type="checkbox" name="eligible" value="yes" required> I'm a U.S. high school student and at least 13 years old.</label>
+        <button class="btn btn-dark" type="submit"><span>Notify me</span></button>
+        <p class="form-status" id="signup-status" role="status" aria-live="polite"></p>
+        <p class="form-fine">Used only to send HackOverdrive updates. See the <a href="/privacy.html">privacy policy</a>.</p>
+      </form>
+    </div>
+  </section>
 
-    <section id="about" aria-labelledby="about-h">
-      <div class="about">
-        <h2 id="about-h">Who's behind HackOverdrive</h2>
-        <div class="about-body">
-          <p>HackOverdrive was started by <strong>Reyansh Maheshwari</strong>, a high school student in Houston, Texas, who wanted a hackathon where students compete using the AI tools they actually use.</p>
-          <p>An adult advisor oversees the event, adult judges and reviewers score every project, and adults never DM participants. Sign-up info is used only to send HackOverdrive updates and is never sold. The <a href="/privacy.html">privacy policy</a> has the details.</p>
-          <p>Questions? Email <a href="mailto:hello@hackoverdrive.com">hello@hackoverdrive.com</a>.</p>
-        </div>
+  <section id="about" aria-labelledby="about-h">
+    <div class="wrap about">
+      <h2 class="disp" id="about-h">Who's behind it</h2>
+      <div class="about-body">
+        <p>HackOverdrive was started by <strong>Reyansh Maheshwari</strong>, a high school student in Houston, Texas, who wanted a hackathon where students compete using the AI tools they actually use.</p>
+        <p>An adult advisor oversees the event, adult judges and reviewers score every project, and adults never DM participants. Sign-up info is used only to send HackOverdrive updates and is never sold. The <a href="/privacy.html">privacy policy</a> has the details.</p>
+        <p>Questions? Email <a href="mailto:hello@hackoverdrive.com">hello@hackoverdrive.com</a>.</p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="sponsor" aria-labelledby="sponsor-h">
+  <section id="sponsor" class="dark" aria-labelledby="sponsor-h">
+    <div class="wrap">
       <div class="sponsor">
         <div>
-          <h2 id="sponsor-h">Sponsor HackOverdrive</h2>
+          <h2 class="disp" id="sponsor-h">Sponsor HackOverdrive</h2>
           <p>Put your name on a track, fund the prizes that get students building, and meet some of the best young builders in the country.</p>
         </div>
-        <a class="btn btn-red" href="mailto:reyansh@hackoverdrive.com?subject=Sponsoring%20HackOverdrive">Email about sponsoring</a>
+        <div class="ctas"><a class="btn btn-signal" href="mailto:reyansh@hackoverdrive.com?subject=Sponsoring%20HackOverdrive"><span>Email about sponsoring</span></a></div>
       </div>
       <div class="partners">
         <p>Prize partners</p>
-        <a href="https://codecrafters.io" target="_blank" rel="noopener"><img src="codecrafters-logo.svg" alt="CodeCrafters" width="203" height="26"></a>
+        <a class="logo" href="https://codecrafters.io" target="_blank" rel="noopener"><img src="codecrafters-logo.svg" alt="CodeCrafters" width="188" height="24"></a>
       </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="row">
-      <span>Student-run, based in Houston, Texas. Questions: <a href="mailto:hello@hackoverdrive.com">hello@hackoverdrive.com</a> · <a href="/privacy.html">Privacy</a></span>
-      <span class="social">
-        <a href="https://instagram.com/hackoverdrive" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://tiktok.com/@hackoverdrive" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://x.com/hackoverdrivehq" target="_blank" rel="noopener">X</a>
-        <a href="https://discord.gg/Jkevar4zS5" target="_blank" rel="noopener">Discord</a>
-      </span>
     </div>
-  </footer>
-</div>
+  </section>
+</main>
+
+<footer>
+  <div class="checker sm" aria-hidden="true"></div>
+  <div class="wrap row">
+    <span>Student-run, based in Houston, Texas. Questions: <a href="mailto:hello@hackoverdrive.com">hello@hackoverdrive.com</a> · <a href="/privacy.html">Privacy</a></span>
+    <span class="social">
+      <a href="https://instagram.com/hackoverdrive" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://tiktok.com/@hackoverdrive" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://x.com/hackoverdrivehq" target="_blank" rel="noopener">X</a>
+      <a href="https://discord.gg/Jkevar4zS5" target="_blank" rel="noopener">Discord</a>
+    </span>
+  </div>
+</footer>
+
 <script>
+(function(){
+  // Start lights + countdown to kickoff (Fri April 2, 2027, 6 pm Central = 23:00 UTC).
+  var KICKOFF = Date.UTC(2027, 3, 2, 23, 0, 0);
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var gantry = document.getElementById("gantry");
+  if (!reduce && gantry) gantry.classList.add("lit");
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function tick(){
+    var ms = Math.max(0, KICKOFF - Date.now());
+    var mins = Math.floor(ms / 60000);
+    document.getElementById("cd-d").textContent = Math.floor(mins / 1440);
+    document.getElementById("cd-h").textContent = pad(Math.floor(mins / 60) % 24);
+    document.getElementById("cd-m").textContent = pad(mins % 60);
+  }
+  tick();
+  if (!reduce) setInterval(tick, 30000);
+})();
 (function(){
   // Paste the Google Apps Script web app URL here (ends in /exec).
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbwl27Vx0wEbi2v5o-TiLY6m3kJa9fyrmHTjKpyi0MH0R7BbVvCFyQOrcyYfM10sCf4pYQ/exec";
@@ -410,6 +498,7 @@ footer a:hover{color:var(--text)}
   var form = document.getElementById("signup-form");
   var status = document.getElementById("signup-status");
   var btn = form.querySelector("button[type=submit]");
+  var btnLabel = btn.querySelector("span");
 
   function say(msg, kind){ status.textContent = msg; status.className = "form-status" + (kind ? " " + kind : ""); }
 
@@ -424,11 +513,11 @@ footer a:hover{color:var(--text)}
       return;
     }
     if (ENDPOINT.indexOf("http") !== 0) { say("Sign-ups aren't connected yet. Email hello@hackoverdrive.com to get on the list.", "err"); return; }
-    btn.disabled = true; btn.textContent = "Sending…"; say("");
+    btn.disabled = true; btnLabel.textContent = "Sending…"; say("");
     var id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2);
     var data = new URLSearchParams(new FormData(form)); data.append("sub_id", id);
     function done(ok){
-      btn.disabled = false; btn.textContent = "Notify me";
+      btn.disabled = false; btnLabel.textContent = "Notify me";
       if (ok) { form.reset(); say("Almost done! Check your email and click \"Confirm my spot\" to lock in your sign-up. Don't see it? Check spam and mark it \"Not spam.\"", "ok"); }
       else say("That didn't go through. Try again in a minute, or email hello@hackoverdrive.com.", "err");
     }
