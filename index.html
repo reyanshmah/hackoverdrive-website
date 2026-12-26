@@ -150,7 +150,10 @@ section{padding:96px 0}
 .extra{border-top:3px solid var(--asphalt);padding-top:16px}
 .extra h3{margin:0 0 8px;font-size:21px}
 .extra p{margin:0;color:var(--smoke);font-size:16px}
-.extra img{display:block;height:26px;width:auto;margin-bottom:12px;filter:invert(1)}
+.extra.wide{grid-column:1/-1}
+.extra img{display:block;height:26px;width:auto;margin-bottom:12px}
+.extra img.inv{filter:invert(1)}
+.extra img.dc{height:34px}
 .note{color:var(--smoke);font-size:15px;margin:36px auto 0;max-width:880px}
 
 /* tracks */
@@ -217,6 +220,8 @@ section{padding:96px 0}
 .partners p{margin:0;color:var(--fog);font-size:15px;font-weight:600}
 .partners .logo{display:inline-flex;padding:8px 0}
 .partners img{display:block;height:24px;width:auto}
+.partners img.inv{filter:invert(1)}
+.partners img.dc{height:30px}
 
 footer{background:#000;color:var(--fog);font-size:15px}
 footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;padding:36px 0 44px}
@@ -350,7 +355,7 @@ footer a:hover{color:var(--signal)}
     <div class="wrap">
       <div class="prizes-top">
         <h2 class="disp" id="prizes-h">Real cash on the podium.</h2>
-        <p class="intro">Plus API credits from AI partners, on top of the cash.</p>
+        <p class="intro">Plus prizes and perks from our partners, on top of the cash.</p>
       </div>
       <div class="podium">
         <div class="step p2"><span class="pos">2</span><span class="amt">$2,500</span><span class="lbl">2nd place</span></div>
@@ -359,8 +364,11 @@ footer a:hover{color:var(--signal)}
       </div>
       <div class="podium-base" aria-hidden="true"></div>
       <div class="extras">
-        <div class="extra"><h3>$1,500 per track</h3><p>For the best project in Health, Energy &amp; Climate, and Safety &amp; Security. Track prizes stack on top of the main prizes.</p></div>
-        <div class="extra"><a href="https://codecrafters.io" target="_blank" rel="noopener"><img src="codecrafters-logo.svg" alt="CodeCrafters" width="203" height="26"></a><p>Every member of the top three teams gets CodeCrafters VIP: 2 years for 1st, 1 year for 2nd and 6 months for 3rd.</p></div>
+        <div class="extra wide"><h3>$1,500 per track</h3><p>For the best project in Health, Energy &amp; Climate, and Safety &amp; Security. Track prizes stack on top of the main prizes.</p></div>
+        <div class="extra"><a href="https://codecrafters.io" target="_blank" rel="noopener"><img class="inv" src="codecrafters-logo.svg" alt="CodeCrafters" width="203" height="26"></a><p>Every member of the top three teams gets CodeCrafters VIP: 2 years for 1st, 1 year for 2nd and 6 months for 3rd.</p></div>
+        <div class="extra"><a href="https://brilliant.org" target="_blank" rel="noopener"><img src="brilliant-logo.svg" alt="Brilliant" width="110" height="26"></a><p>Twenty winners get six months of Brilliant Premium, with interactive lessons in math, coding and AI.</p></div>
+        <div class="extra"><a href="https://www.datacamp.com/donates" target="_blank" rel="noopener"><img class="dc" src="datacamp-donates-logo.png" alt="DataCamp Donates" width="133" height="34"></a><p>We're giving out 100 free DataCamp licenses, each with a year of courses in data science, Python and AI.</p></div>
+        <div class="extra"><a href="https://adaptionlabs.ai" target="_blank" rel="noopener"><img class="inv" src="adaption-logo.svg" alt="Adaption" width="110" height="26"></a><p>Every participant who signs up through our link gets 1,250 Adaption credits, plus a live workshop with the Adaption team on March 30.</p></div>
       </div>
       <p class="note">Projected amounts, based on a $13,500 prize goal. Final amounts are announced as sponsors confirm. A team can win one of the three main prizes, and track prizes stack on top.</p>
     </div>
@@ -457,6 +465,9 @@ footer a:hover{color:var(--signal)}
       <div class="partners">
         <p>Prize partners</p>
         <a class="logo" href="https://codecrafters.io" target="_blank" rel="noopener"><img src="codecrafters-logo.svg" alt="CodeCrafters" width="188" height="24"></a>
+        <a class="logo" href="https://brilliant.org" target="_blank" rel="noopener"><img class="inv" src="brilliant-logo.svg" alt="Brilliant" width="101" height="24"></a>
+        <a class="logo" href="https://www.datacamp.com/donates" target="_blank" rel="noopener"><img class="dc" src="datacamp-donates-logo-white.png" alt="DataCamp Donates" width="118" height="30"></a>
+        <a class="logo" href="https://adaptionlabs.ai" target="_blank" rel="noopener"><img src="adaption-logo.svg" alt="Adaption" width="102" height="24"></a>
       </div>
     </div>
   </section>
