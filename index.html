@@ -98,9 +98,10 @@ h3{font-stretch:112%;font-weight:800;letter-spacing:-0.01em}
 @keyframes l4{0%{background:#2A2A2A;box-shadow:none}54%{background:var(--kerb);box-shadow:0 0 18px var(--kerb)}80%,100%{background:var(--go);box-shadow:0 0 18px var(--go)}}
 @keyframes l5{0%{background:#2A2A2A;box-shadow:none}68%{background:var(--kerb);box-shadow:0 0 18px var(--kerb)}80%,100%{background:var(--go);box-shadow:0 0 18px var(--go)}}
 .go{margin:18px 0 0;font-stretch:125%;font-weight:900;font-style:italic;font-size:19px;line-height:1.1;text-transform:uppercase;color:var(--go)}
-.countdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 0;padding:16px 0 0;border-top:1px solid var(--line-d)}
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 0;padding:16px 0 0;border-top:1px solid var(--line-d)}
 .countdown div{font-size:13px;color:var(--fog);font-weight:600}
 .countdown b{display:block;font-stretch:125%;font-weight:900;font-size:34px;line-height:1;color:var(--chalk);font-variant-numeric:tabular-nums}
+@media (max-width:360px){.countdown b{font-size:28px}}
 
 /* spec strip */
 .specs{background:var(--asphalt);color:var(--chalk)}
@@ -312,6 +313,7 @@ footer a:hover{color:var(--signal)}
           <div><b id="cd-d">--</b>days</div>
           <div><b id="cd-h">--</b>hours</div>
           <div><b id="cd-m">--</b>minutes</div>
+          <div><b id="cd-s">--</b>seconds</div>
         </div>
       </div>
     </div>
@@ -496,13 +498,16 @@ footer a:hover{color:var(--signal)}
   function pad(n){ return (n < 10 ? "0" : "") + n; }
   function tick(){
     var ms = Math.max(0, KICKOFF - Date.now());
-    var mins = Math.floor(ms / 60000);
-    document.getElementById("cd-d").textContent = Math.floor(mins / 1440);
-    document.getElementById("cd-h").textContent = pad(Math.floor(mins / 60) % 24);
-    document.getElementById("cd-m").textContent = pad(mins % 60);
+    var secs = Math.floor(ms / 1000);
+    document.getElementById("cd-d").textContent = Math.floor(secs / 86400);
+    document.getElementById("cd-h").textContent = pad(Math.floor(secs / 3600) % 24);
+    document.getElementById("cd-m").textContent = pad(Math.floor(secs / 60) % 60);
+    document.getElementById("cd-s").textContent = pad(secs % 60);
+    // Changing numbers aren't motion, so this ticks even with reduced motion on.
+    // Schedule each tick just after the next whole second so none get skipped or doubled.
+    if (ms > 0) setTimeout(tick, (ms % 1000) + 20);
   }
   tick();
-  if (!reduce) setInterval(tick, 30000);
 })();
 (function(){
   // Paste the Google Apps Script web app URL here (ends in /exec).
