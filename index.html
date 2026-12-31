@@ -257,14 +257,12 @@ section{scroll-margin-top:112px}
 .revbar{height:3px;background:transparent}
 .revbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--chalk),var(--signal));transform-origin:left;transform:scaleX(0)}
 
-/* custom cursor: a red needle with a trailing ring */
+/* custom cursor: a clean red arrow that grows over things you can click */
 html.has-cursor,html.has-cursor *{cursor:none !important}
 .cur{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;will-change:transform}
-.cur-needle svg{display:block;transform:translate(-4px,-3px);filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
-.cur-ring{width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid var(--signal);border-radius:50%;opacity:.75;transition:width .25s,height .25s,margin .25s,background-color .25s,opacity .25s}
-.cur-ring.hot{width:66px;height:66px;margin:-33px 0 0 -33px;background-color:rgba(255,46,77,.14);opacity:1}
-.cur-ring.press{width:30px;height:30px;margin:-15px 0 0 -15px}
-.trail{position:fixed;inset:0;z-index:9998;pointer-events:none}
+.cur-arrow svg{display:block;transform-origin:2px 2px;transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .18s;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.cur-arrow.hot svg{transform:scale(1.35);filter:drop-shadow(0 0 8px rgba(255,46,77,.55))}
+.cur-arrow.press svg{transform:scale(.85)}
 
 /* hero: speed lines behind, headline drives in */
 .speed{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
@@ -866,41 +864,21 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
 
   if (!fine) return; // touch screens: no cursor, tilt or magnets
 
-  /* ---- custom cursor: needle + ring + red trail ---- */
+  /* ---- custom cursor: red arrow ---- */
   root.classList.add("has-cursor");
-  var needle = document.createElement("div"); needle.className = "cur cur-needle";
-  needle.innerHTML = '<svg width="22" height="22" viewBox="0 0 22 22"><path d="M2 2 L20 9 L11.5 11.5 L9 20 Z" fill="#FF2E4D" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
-  var ring = document.createElement("div"); ring.className = "cur cur-ring";
-  var trail = document.createElement("canvas"); trail.className = "trail";
-  document.body.appendChild(trail); document.body.appendChild(ring); document.body.appendChild(needle);
-  var tx = trail.getContext("2d"), pts = [], mx = -100, my = -100, rx = -100, ry = -100;
-  function tsize(){ var d = Math.min(2, window.devicePixelRatio || 1); trail.width = innerWidth * d; trail.height = innerHeight * d; tx.setTransform(d, 0, 0, d, 0, 0); }
-  tsize(); addEventListener("resize", tsize);
+  var arrow = document.createElement("div"); arrow.className = "cur cur-arrow";
+  arrow.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M2 2 L21 10 L12.5 12.5 L10 21 Z" fill="#FF2E4D" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>';
+  document.body.appendChild(arrow);
   addEventListener("pointermove", function(e){
     if (e.pointerType !== "mouse") return;
-    mx = e.clientX; my = e.clientY;
-    needle.style.transform = "translate(" + mx + "px," + my + "px)";
-    pts.push({ x: mx, y: my, t: performance.now() });
-    var hot = e.target.closest && e.target.closest("a,button,summary,input,select,label,.track,.gantry");
-    ring.classList.toggle("hot", !!hot);
+    arrow.style.transform = "translate(" + (e.clientX - 2) + "px," + (e.clientY - 2) + "px)";
+    var hot = e.target.closest && e.target.closest("a,button,summary,input,select,label,textarea");
+    arrow.classList.toggle("hot", !!hot);
   }, { passive: true });
-  addEventListener("pointerdown", function(){ ring.classList.add("press"); });
-  addEventListener("pointerup", function(){ ring.classList.remove("press"); });
-  document.addEventListener("mouseleave", function(){ needle.style.opacity = ring.style.opacity = 0; });
-  document.addEventListener("mouseenter", function(){ needle.style.opacity = ring.style.opacity = ""; });
-  (function cursor(){
-    rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
-    ring.style.transform = "translate(" + rx + "px," + ry + "px)";
-    var now = performance.now();
-    while (pts.length && now - pts[0].t > 140) pts.shift();
-    tx.clearRect(0, 0, innerWidth, innerHeight);
-    for (var i = 1; i < pts.length; i++) {
-      var k = i / pts.length;
-      tx.strokeStyle = "rgba(255,46,77," + (k * 0.5) + ")"; tx.lineWidth = k * 4; tx.lineCap = "round";
-      tx.beginPath(); tx.moveTo(pts[i - 1].x, pts[i - 1].y); tx.lineTo(pts[i].x, pts[i].y); tx.stroke();
-    }
-    requestAnimationFrame(cursor);
-  })();
+  addEventListener("pointerdown", function(){ arrow.classList.add("press"); });
+  addEventListener("pointerup", function(){ arrow.classList.remove("press"); });
+  document.addEventListener("mouseleave", function(){ arrow.style.opacity = 0; });
+  document.addEventListener("mouseenter", function(){ arrow.style.opacity = ""; });
 
   /* ---- 3D tilt on the start lights and track cards ---- */
   document.querySelectorAll(".tilt, .track").forEach(function(el){
