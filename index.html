@@ -230,10 +230,119 @@ footer .social{display:flex;gap:6px;flex-wrap:wrap}
 footer a{color:var(--fog);padding:8px 8px}
 footer a:hover{color:var(--signal)}
 
+/* ================= motion layer ================= */
+section{scroll-margin-top:112px}
+
+/* sticky header: event ticker + nav + rev bar */
+.topbar{position:sticky;top:0;z-index:50;transition:box-shadow .3s}
+.topbar.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.ticker{background:#000;color:var(--fog);font-size:14px;border-bottom:1px solid #222}
+.ticker-row{display:flex;align-items:center;gap:14px;min-height:36px}
+.tk-tag{flex:none;background:var(--signal);color:var(--asphalt);font-stretch:125%;font-weight:900;font-style:italic;text-transform:uppercase;font-size:12px;padding:3px 9px;transform:skewX(-10deg)}
+.tk-body{flex:1;min-width:0;overflow:hidden;position:relative;height:22px}
+.tk-item{position:absolute;inset:0;display:flex;gap:12px;align-items:center;white-space:nowrap;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s}
+.tk-item b{color:var(--chalk);font-weight:700}
+.tk-item.out{transform:translateY(-110%);opacity:0}
+.tk-item.wait{transform:translateY(110%);opacity:0;transition:none}
+.tk-when{margin-left:auto;font-variant-numeric:tabular-nums}
+.tk-ctrl{display:flex;align-items:center;gap:2px;flex:none;font-variant-numeric:tabular-nums}
+.tk-ctrl button{background:none;border:0;color:var(--fog);font:inherit;font-size:16px;padding:4px 8px;cursor:pointer}
+.tk-ctrl button:hover{color:var(--signal)}
+.tk-all{flex:none;color:var(--chalk);text-decoration:none;font-weight:700;padding:4px 0}
+.tk-all:hover{color:var(--signal)}
+.nav-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-d);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--fog);white-space:nowrap}
+.nav-pill b{color:var(--chalk);font-variant-numeric:tabular-nums}
+.nav-pill i{width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 0 rgba(255,46,77,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(255,46,77,0)}100%{box-shadow:0 0 0 0 rgba(255,46,77,0)}}
+.revbar{height:3px;background:transparent}
+.revbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--chalk),var(--signal));transform-origin:left;transform:scaleX(0)}
+
+/* custom cursor: a red needle with a trailing ring */
+html.has-cursor,html.has-cursor *{cursor:none !important}
+.cur{position:fixed;left:0;top:0;z-index:9999;pointer-events:none;will-change:transform}
+.cur-needle svg{display:block;transform:translate(-4px,-3px);filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.cur-ring{width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid var(--signal);border-radius:50%;opacity:.75;transition:width .25s,height .25s,margin .25s,background-color .25s,opacity .25s}
+.cur-ring.hot{width:66px;height:66px;margin:-33px 0 0 -33px;background-color:rgba(255,46,77,.14);opacity:1}
+.cur-ring.press{width:30px;height:30px;margin:-15px 0 0 -15px}
+.trail{position:fixed;inset:0;z-index:9998;pointer-events:none}
+
+/* hero: speed lines behind, headline drives in */
+.speed{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.anim .hero h1 .row{animation:drive .9s cubic-bezier(.15,.85,.2,1) both}
+.anim .hero h1 .row:nth-child(2){animation-delay:.15s}
+@keyframes drive{from{opacity:0;transform:translateX(-90px) skewX(-18deg);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.hero h1 .ai{position:relative;background:transparent;z-index:0}
+.hero h1 .ai::before{content:"";position:absolute;inset:0;background:var(--asphalt);z-index:-1;transform-origin:left}
+.anim .hero h1 .ai::before{animation:wipe .7s cubic-bezier(.7,0,.2,1) .55s both}
+@keyframes wipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.anim .edition,.anim .lede,.anim .hero .ctas{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.anim .edition{animation-delay:.05s}.anim .lede{animation-delay:.45s}.anim .hero .ctas{animation-delay:.6s}
+.anim .gantry{animation:slidein 1s cubic-bezier(.2,.8,.2,1) .3s both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes slidein{from{opacity:0;transform:translateX(80px) rotate(2deg)}to{opacity:1;transform:none}}
+.tilt{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tilt.on{transition:transform .08s linear}
+
+/* moving checkered strip */
+.anim .checker.move{animation:chk 4s linear infinite}
+@keyframes chk{to{background-position:48px 0}}
+.anim .checker.sm.move{animation-duration:3s}
+
+/* crossing ribbons */
+.ribbons{position:relative;height:190px;overflow:hidden;background:var(--chalk)}
+.rib{position:absolute;left:-10%;width:120%;padding:14px 0;white-space:nowrap;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.rib-a{top:34px;background:var(--asphalt);color:var(--chalk);transform:rotate(-3.5deg)}
+.rib-b{top:92px;background:var(--signal);color:var(--asphalt);transform:rotate(2.5deg)}
+.rib-track{display:inline-block;will-change:transform}
+.rib-track span{font-stretch:125%;font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(26px,3.4vw,44px);line-height:1;padding-right:.6em}
+.rib-a .rib-track span em{font-style:inherit;color:var(--signal)}
+.rib-b .rib-track span em{font-style:inherit;color:var(--chalk)}
+
+/* scroll reveals */
+.js .rv{opacity:0;transform:translateY(34px) skewY(1.5deg);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.in.tilt{transition:transform .5s cubic-bezier(.2,.8,.2,1);transition-delay:0s}
+.js .rv.in.tilt.on{transition:transform .08s linear}
+.js .step.rv{transform:translateY(90px)}
+.js .step.rv.in{transform:none}
+.js h2.disp .struck::after{transform:rotate(-4deg) scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.7,0,.2,1) .5s}
+.js h2.disp.in .struck::after{transform:rotate(-4deg) scaleX(1)}
+.js .weights .bar i{transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.js .telemetry.in .bar i{transform:scaleX(1)}
+.js .telemetry.in li:nth-child(2) .bar i{transition-delay:.12s}
+.js .telemetry.in li:nth-child(3) .bar i{transition-delay:.24s}
+.js .telemetry.in li:nth-child(4) .bar i{transition-delay:.36s}
+.js .telemetry.in li:nth-child(5) .bar i{transition-delay:.48s}
+
+/* tracks: glare that follows the cursor */
+.track{background:radial-gradient(circle at var(--mx,50%) var(--my,-20%),rgba(255,255,255,.12),transparent 45%),#222}
+/* schedule: lap line fills as you scroll */
+.tower{position:relative}
+.tower::before{content:"";position:absolute;left:0;top:-3px;height:3px;width:100%;background:var(--signal);transform-origin:left;transform:scaleX(var(--p,0))}
+
+/* buttons: shine sweep + magnetic pull */
+.btn{position:relative;overflow:hidden;transform:translate(var(--tx,0),var(--ty,0)) skewX(-8deg);transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .2s,color .2s,border-color .2s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-130%);transition:transform .7s}
+.btn:hover::after{transform:translateX(130%)}
+
+@media (max-width:960px){.nav-pill{display:none}}
+@media (max-width:600px){
+  .tk-when,.tk-ctrl,.tk-all{display:none}
+  .ribbons{height:140px}.rib-a{top:24px}.rib-b{top:70px}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .lit .pod .lamp{animation:none}
   .faq summary::after{transition:none}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .js .weights .bar i,.js h2.disp .struck::after{transition:none}
+  .js .weights .bar i{transform:none}
+  .js h2.disp .struck::after{transform:rotate(-4deg)}
+  .nav-pill i{animation:none}
+  .tk-item{transition:none}
+  .btn,.btn::after{transition:none}
 }
 
 @media (max-width:960px){
@@ -266,9 +375,21 @@ footer a:hover{color:var(--signal)}
   .specs li{padding:20px 12px 20px 0;margin-right:12px}
 }
 </style>
+<script>
+document.documentElement.classList.add("js");
+if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) document.documentElement.classList.add("anim");
+</script>
 </head>
 <body>
-<header class="topbar">
+<header class="topbar" id="topbar">
+  <div class="ticker">
+    <div class="wrap ticker-row">
+      <span class="tk-tag">Next up</span>
+      <div class="tk-body" id="tk-body" aria-live="polite"></div>
+      <span class="tk-ctrl"><button type="button" id="tk-prev" aria-label="Previous event">&larr;</button><span id="tk-pos">1/5</span><button type="button" id="tk-next" aria-label="Next event">&rarr;</button></span>
+      <a class="tk-all" href="#schedule">Full schedule &rarr;</a>
+    </div>
+  </div>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="HackOverdrive home">
       <svg width="32" height="32" viewBox="0 0 120 120" aria-hidden="true"><path d="M28.9 95.1 A44 44 0 1 1 91.1 95.1" fill="none" stroke="#F2F3F5" stroke-width="11" stroke-linecap="round"/><path d="M101.3 49 A44 44 0 0 1 91.1 95.1" fill="none" stroke="#FF2E4D" stroke-width="11" stroke-linecap="round"/><line x1="60" y1="64" x2="95.7" y2="77" stroke="#FF2E4D" stroke-width="9" stroke-linecap="round"/><circle cx="60" cy="64" r="9" fill="#F2F3F5"/></svg>
@@ -282,11 +403,14 @@ footer a:hover{color:var(--signal)}
       <a href="#faq">FAQ</a>
       <a href="#sponsor">Sponsor</a>
     </nav>
+    <span class="nav-pill" id="nav-pill"><i aria-hidden="true"></i><b id="np-t">--</b> to kickoff</span>
   </div>
+  <div class="revbar" aria-hidden="true"><i id="revbar"></i></div>
 </header>
 
 <main id="top">
   <div class="hero">
+    <canvas class="speed" id="speed" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="hero-head">
         <p class="edition"><span class="plate">01</span> The first HackOverdrive · April 2–4, 2027</p>
@@ -299,7 +423,7 @@ footer a:hover{color:var(--signal)}
           <a class="btn btn-line" href="https://discord.gg/Jkevar4zS5" target="_blank" rel="noopener"><span>Join the Discord</span></a>
         </div>
       </div>
-      <div class="gantry" id="gantry">
+      <div class="gantry tilt" id="gantry">
         <p class="gantry-h">Kickoff countdown</p>
         <div class="lights" aria-hidden="true">
           <div class="pod"><i class="lamp top"></i><i class="lamp bot"></i></div>
@@ -317,14 +441,19 @@ footer a:hover{color:var(--signal)}
         </div>
       </div>
     </div>
-    <div class="checker" aria-hidden="true"></div>
+    <div class="checker move" aria-hidden="true"></div>
+  </div>
+
+  <div class="ribbons" aria-hidden="true">
+    <div class="rib rib-a"><div class="rib-track" data-dir="-1"><span>Build anything <em>&#10022;</em> Use any AI <em>&#10022;</em> 48 hours <em>&#10022;</em> Free <em>&#10022;</em> April 2&ndash;4 <em>&#10022;</em></span></div></div>
+    <div class="rib rib-b"><div class="rib-track" data-dir="1"><span>HackOverdrive <em>&#10022;</em> $13,500 in prizes <em>&#10022;</em> Teams of 1&ndash;4 <em>&#10022;</em> Online <em>&#10022;</em></span></div></div>
   </div>
 
   <div class="specs">
     <div class="wrap">
       <ul>
-        <li><b>$13,500</b>in projected cash prizes</li>
-        <li><b>48 hours</b>online, from anywhere</li>
+        <li><b data-count="13500" data-pre="$">$13,500</b>in projected cash prizes</li>
+        <li><b data-count="48" data-post=" hours">48 hours</b>online, from anywhere</li>
         <li><b>1–4</b>people per team</li>
         <li><b>Free</b>for every student</li>
       </ul>
@@ -402,7 +531,7 @@ footer a:hover{color:var(--signal)}
     </div>
   </section>
 
-  <div class="checker sm" aria-hidden="true"></div>
+  <div class="checker sm move" aria-hidden="true"></div>
 
   <section id="faq" aria-labelledby="faq-h">
     <div class="wrap faq-grid">
@@ -476,7 +605,7 @@ footer a:hover{color:var(--signal)}
 </main>
 
 <footer>
-  <div class="checker sm" aria-hidden="true"></div>
+  <div class="checker sm move" aria-hidden="true"></div>
   <div class="wrap row">
     <span>Student-run, based in Houston, Texas. Questions: <a href="mailto:hello@hackoverdrive.com">hello@hackoverdrive.com</a> · <a href="/privacy.html">Privacy</a></span>
     <span class="social">
@@ -556,6 +685,243 @@ footer a:hover{color:var(--signal)}
     fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: data })
       .then(function(){ setTimeout(function(){ check(4); }, 800); })
       .catch(function(){ done(false); });
+  });
+})();
+</script>
+<script>
+(function(){
+  var root = document.documentElement;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var KICKOFF = Date.UTC(2027, 3, 2, 23, 0, 0);
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+
+  /* ---- header shadow, rev bar, lap line ---- */
+  var topbar = document.getElementById("topbar"), rev = document.getElementById("revbar");
+  var tower = document.querySelector(".tower");
+  function onScroll(){
+    var y = window.scrollY, h = root.scrollHeight - innerHeight;
+    topbar.classList.toggle("scrolled", y > 8);
+    rev.style.transform = "scaleX(" + (h > 0 ? y / h : 0) + ")";
+    if (tower) {
+      var r = tower.getBoundingClientRect();
+      tower.style.setProperty("--p", clamp((innerHeight * 0.85 - r.top) / r.height, 0, 1));
+    }
+  }
+  addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); onScroll();
+
+  /* ---- event ticker ---- */
+  var EVENTS = [
+    { name: "Registration opens", text: "January 2027" },
+    { name: "Live workshop with Adaption", t: Date.UTC(2027, 2, 30, 23, 0) },
+    { name: "Lights out: kickoff livestream", t: KICKOFF },
+    { name: "Checkered flag: submissions due", t: Date.UTC(2027, 3, 4, 23, 0) },
+    { name: "Podium: finals livestream", text: "Sun, April 11" }
+  ];
+  function when(e){
+    if (e.text) return e.text;
+    var s = new Date(e.t).toLocaleString("en-US", { timeZone: "America/Chicago", weekday: "short", month: "short", day: "numeric", hour: "numeric" });
+    s = s.replace(/,(?=[^,]*$)/, " ·").replace(" PM", " pm").replace(" AM", " am") + " CT";
+    var days = Math.ceil((e.t - Date.now()) / 864e5);
+    return days > 0 ? s + " · in " + days + " day" + (days === 1 ? "" : "s") : s;
+  }
+  var tkBody = document.getElementById("tk-body"), tkPos = document.getElementById("tk-pos"), tkIdx = 0, tkCur = null, tkHover = false;
+  function show(n){
+    tkIdx = (n + EVENTS.length) % EVENTS.length;
+    var el = document.createElement("div");
+    el.className = "tk-item" + (reduce || !tkCur ? "" : " wait");
+    var b = document.createElement("b"); b.textContent = EVENTS[tkIdx].name;
+    var w = document.createElement("span"); w.className = "tk-when"; w.textContent = when(EVENTS[tkIdx]);
+    el.appendChild(b); el.appendChild(w); tkBody.appendChild(el);
+    if (tkCur) { var old = tkCur; old.classList.add("out"); setTimeout(function(){ old.remove(); }, 500); }
+    tkCur = el;
+    if (el.classList.contains("wait")) { el.getBoundingClientRect(); el.classList.remove("wait"); }
+    tkPos.textContent = (tkIdx + 1) + "/" + EVENTS.length;
+  }
+  show(0);
+  document.getElementById("tk-prev").addEventListener("click", function(){ show(tkIdx - 1); });
+  document.getElementById("tk-next").addEventListener("click", function(){ show(tkIdx + 1); });
+  var ticker = document.querySelector(".ticker");
+  ticker.addEventListener("mouseenter", function(){ tkHover = true; });
+  ticker.addEventListener("mouseleave", function(){ tkHover = false; });
+  ticker.addEventListener("focusin", function(){ tkHover = true; });
+  ticker.addEventListener("focusout", function(){ tkHover = false; });
+  if (!reduce) setInterval(function(){ if (!tkHover && !document.hidden) show(tkIdx + 1); }, 5000);
+
+  /* ---- nav countdown pill ---- */
+  var np = document.getElementById("np-t");
+  function pill(){
+    var s = Math.max(0, Math.floor((KICKOFF - Date.now()) / 1000));
+    np.textContent = Math.floor(s / 86400) + "d " + (Math.floor(s / 3600) % 24) + "h " + (Math.floor(s / 60) % 60) + "m";
+  }
+  pill(); setInterval(pill, 1000);
+
+  /* ---- scroll reveals ---- */
+  var groups = [
+    ["section h2.disp"], ["section .intro"], [".rule > div:first-child > p"], [".telemetry"],
+    [".extra"], [".track"], [".tower li"], [".faq details"], [".signup-copy p", ".form"],
+    [".about-body p"], [".sponsor p", ".sponsor .ctas"], [".partners > *"], [".note"]
+  ];
+  var rv = [];
+  groups.forEach(function(g){
+    g.forEach(function(sel){
+      var els = document.querySelectorAll(sel);
+      els.forEach(function(el, k){ el.classList.add("rv"); el.style.setProperty("--d", Math.min(k * 0.08, 0.5) + "s"); rv.push(el); });
+    });
+  });
+  // podium: 3rd, then 2nd, then 1st rises last
+  [[".step.p3", 0], [".step.p2", 0.15], [".step.p1", 0.3]].forEach(function(p){
+    var el = document.querySelector(p[0]); if (!el) return;
+    el.classList.add("rv"); el.style.setProperty("--d", p[1] + "s"); rv.push(el);
+  });
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+    rv.forEach(function(el){ io.observe(el); });
+  } else rv.forEach(function(el){ el.classList.add("in"); });
+
+  /* ---- spec numbers count up ---- */
+  var counters = document.querySelectorAll("[data-count]");
+  function countUp(el){
+    var end = +el.dataset.count, pre = el.dataset.pre || "", post = el.dataset.post || "", t0 = null;
+    function step(ts){
+      if (!t0) t0 = ts;
+      var k = clamp((ts - t0) / 1400, 0, 1), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = pre + Math.round(end * e).toLocaleString("en-US") + post;
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if (!reduce && "IntersectionObserver" in window) {
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) { countUp(en.target); cio.unobserve(en.target); } });
+    }, { threshold: 0.6 });
+    counters.forEach(function(el){ cio.observe(el); });
+  }
+
+  if (reduce) return; // everything below is pure motion
+
+  /* ---- gantry: stop the entrance animation so tilt can take over ---- */
+  var gantry = document.getElementById("gantry");
+  gantry.addEventListener("animationend", function(e){ if (e.target === gantry) gantry.style.animation = "none"; });
+
+  /* ---- crossing ribbons, faster while you scroll ---- */
+  var tracks = Array.prototype.slice.call(document.querySelectorAll(".rib-track"));
+  tracks.forEach(function(t){
+    var unit = t.firstElementChild;
+    while (t.scrollWidth < t.parentNode.offsetWidth * 2 + unit.offsetWidth) t.appendChild(unit.cloneNode(true));
+    t._unit = unit.offsetWidth; t._off = 0;
+  });
+  var lastY = window.scrollY, boost = 0, lastT = performance.now();
+  (function ribbons(now){
+    var dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+    var dy = Math.abs(window.scrollY - lastY); lastY = window.scrollY;
+    boost = boost * 0.9 + dy * 0.6;
+    tracks.forEach(function(t){
+      t._off = (t._off + (60 + boost * 18) * dt) % t._unit;
+      var x = t.dataset.dir === "1" ? -t._unit + t._off : -t._off;
+      t.style.transform = "translate3d(" + x + "px,0,0)";
+    });
+    requestAnimationFrame(ribbons);
+  })(lastT);
+
+  /* ---- hero speed lines ---- */
+  var cv = document.getElementById("speed"), cx = cv.getContext("2d"), hero = cv.parentNode;
+  var lines = [], W = 0, H = 0, dpr = 1, heroOn = true, mouseY = 0.5;
+  function size(){
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = hero.offsetWidth; H = hero.offsetHeight;
+    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(W / 28); lines = [];
+    for (var i = 0; i < n; i++) lines.push(newLine(true));
+  }
+  function newLine(anywhere){
+    var red = Math.random() < 0.14;
+    return { x: anywhere ? Math.random() * W : W + Math.random() * 200, y: Math.random() * H, len: 60 + Math.random() * 220,
+             v: 380 + Math.random() * 900, w: red ? 2 : 1 + Math.random() * 1.5, red: red, z: Math.random() };
+  }
+  size(); addEventListener("resize", size);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function(e){ heroOn = e[0].isIntersecting; }).observe(hero);
+  hero.addEventListener("pointermove", function(e){ var r = hero.getBoundingClientRect(); mouseY = (e.clientY - r.top) / r.height; });
+  var sT = performance.now();
+  (function speed(now){
+    var dt = Math.min(0.05, (now - sT) / 1000); sT = now;
+    if (heroOn) {
+      cx.clearRect(0, 0, W, H);
+      var par = (mouseY - 0.5) * 30;
+      lines.forEach(function(l, i){
+        l.x -= l.v * dt * (0.4 + l.z);
+        if (l.x + l.len < 0) lines[i] = l = newLine(false);
+        var y = l.y + par * l.z;
+        var g = cx.createLinearGradient(l.x, 0, l.x + l.len, 0);
+        var c = l.red ? "255,46,77," : "26,26,26,";
+        var a = l.red ? 0.55 : 0.06 + l.z * 0.08;
+        g.addColorStop(0, "rgba(" + c + a + ")"); g.addColorStop(1, "rgba(" + c + "0)");
+        cx.strokeStyle = g; cx.lineWidth = l.w; cx.beginPath(); cx.moveTo(l.x, y); cx.lineTo(l.x + l.len, y); cx.stroke();
+      });
+    }
+    requestAnimationFrame(speed);
+  })(sT);
+
+  if (!fine) return; // touch screens: no cursor, tilt or magnets
+
+  /* ---- custom cursor: needle + ring + red trail ---- */
+  root.classList.add("has-cursor");
+  var needle = document.createElement("div"); needle.className = "cur cur-needle";
+  needle.innerHTML = '<svg width="22" height="22" viewBox="0 0 22 22"><path d="M2 2 L20 9 L11.5 11.5 L9 20 Z" fill="#FF2E4D" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  var ring = document.createElement("div"); ring.className = "cur cur-ring";
+  var trail = document.createElement("canvas"); trail.className = "trail";
+  document.body.appendChild(trail); document.body.appendChild(ring); document.body.appendChild(needle);
+  var tx = trail.getContext("2d"), pts = [], mx = -100, my = -100, rx = -100, ry = -100;
+  function tsize(){ var d = Math.min(2, window.devicePixelRatio || 1); trail.width = innerWidth * d; trail.height = innerHeight * d; tx.setTransform(d, 0, 0, d, 0, 0); }
+  tsize(); addEventListener("resize", tsize);
+  addEventListener("pointermove", function(e){
+    if (e.pointerType !== "mouse") return;
+    mx = e.clientX; my = e.clientY;
+    needle.style.transform = "translate(" + mx + "px," + my + "px)";
+    pts.push({ x: mx, y: my, t: performance.now() });
+    var hot = e.target.closest && e.target.closest("a,button,summary,input,select,label,.track,.gantry");
+    ring.classList.toggle("hot", !!hot);
+  }, { passive: true });
+  addEventListener("pointerdown", function(){ ring.classList.add("press"); });
+  addEventListener("pointerup", function(){ ring.classList.remove("press"); });
+  document.addEventListener("mouseleave", function(){ needle.style.opacity = ring.style.opacity = 0; });
+  document.addEventListener("mouseenter", function(){ needle.style.opacity = ring.style.opacity = ""; });
+  (function cursor(){
+    rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+    ring.style.transform = "translate(" + rx + "px," + ry + "px)";
+    var now = performance.now();
+    while (pts.length && now - pts[0].t > 140) pts.shift();
+    tx.clearRect(0, 0, innerWidth, innerHeight);
+    for (var i = 1; i < pts.length; i++) {
+      var k = i / pts.length;
+      tx.strokeStyle = "rgba(255,46,77," + (k * 0.5) + ")"; tx.lineWidth = k * 4; tx.lineCap = "round";
+      tx.beginPath(); tx.moveTo(pts[i - 1].x, pts[i - 1].y); tx.lineTo(pts[i].x, pts[i].y); tx.stroke();
+    }
+    requestAnimationFrame(cursor);
+  })();
+
+  /* ---- 3D tilt on the start lights and track cards ---- */
+  document.querySelectorAll(".tilt, .track").forEach(function(el){
+    var max = el.classList.contains("track") ? 8 : 5;
+    el.addEventListener("pointermove", function(e){
+      var r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      el.classList.add("tilt", "on");
+      el.style.transform = "perspective(900px) rotateX(" + ((0.5 - py) * max) + "deg) rotateY(" + ((px - 0.5) * max) + "deg) translateZ(0)";
+      el.style.setProperty("--mx", px * 100 + "%"); el.style.setProperty("--my", py * 100 + "%");
+    });
+    el.addEventListener("pointerleave", function(){ el.classList.remove("on"); el.style.transform = ""; el.style.removeProperty("--mx"); el.style.removeProperty("--my"); });
+  });
+
+  /* ---- magnetic buttons ---- */
+  document.querySelectorAll(".btn").forEach(function(b){
+    b.addEventListener("pointermove", function(e){
+      var r = b.getBoundingClientRect();
+      b.style.setProperty("--tx", ((e.clientX - r.left) / r.width - 0.5) * 10 + "px");
+      b.style.setProperty("--ty", ((e.clientY - r.top) / r.height - 0.5) * 8 + "px");
+    });
+    b.addEventListener("pointerleave", function(){ b.style.removeProperty("--tx"); b.style.removeProperty("--ty"); });
   });
 })();
 </script>
