@@ -147,14 +147,17 @@ section{padding:96px 0}
 .step.p2{min-height:230px}
 .step.p3{min-height:180px}
 .podium-base{max-width:880px;margin:0 auto;height:14px;background:var(--asphalt)}
-.extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:56px;max-width:880px;margin-left:auto;margin-right:auto}
+.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:56px;max-width:1100px;margin-left:auto;margin-right:auto}
 .extra{border-top:3px solid var(--asphalt);padding-top:16px}
 .extra h3{margin:0 0 8px;font-size:21px}
 .extra p{margin:0;color:var(--smoke);font-size:16px}
-.extra.wide{grid-column:1/-1}
+.extra.wide{grid-column:span 2}
 .extra img{display:block;height:26px;width:auto;margin-bottom:12px}
 .extra img.inv{filter:invert(1)}
 .extra img.dc{height:34px}
+.extra .brand{display:flex;align-items:center;gap:10px;height:34px;margin-bottom:12px;color:var(--asphalt);text-decoration:none;font-weight:800;font-size:22px;letter-spacing:-.01em}
+.extra .brand img{height:26px;margin:0}
+.extra .brand.cc{font-stretch:112%;font-weight:900;font-style:italic;text-transform:uppercase;font-size:21px}
 .note{color:var(--smoke);font-size:15px;margin:36px auto 0;max-width:880px}
 
 /* tracks */
@@ -223,6 +226,9 @@ section{padding:96px 0}
 .partners img{display:block;height:24px;width:auto}
 .partners img.inv{filter:invert(1)}
 .partners img.dc{height:30px}
+.partners .logo.txt{align-items:center;gap:8px;color:var(--chalk);text-decoration:none;font-weight:800;font-size:20px}
+.partners .logo.txt img{height:22px}
+.logo.cc,.pill.cc{font-stretch:112%;font-weight:900;font-style:italic;text-transform:uppercase}
 
 footer{background:#000;color:var(--fog);font-size:15px}
 footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;padding:36px 0 44px}
@@ -324,6 +330,60 @@ html.has-cursor,html.has-cursor *{cursor:none !important}
 .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-130%);transition:transform .7s}
 .btn:hover::after{transform:translateX(130%)}
 
+
+/* partner pill marquee */
+.pmarq{position:relative;display:flex;align-items:center;background:var(--asphalt);border-top:1px solid var(--line-d);padding:18px 0;overflow:hidden}
+.pm-tag{position:relative;z-index:2;flex:none;margin-left:max(16px,calc((100vw - 1152px)/2));background:var(--chalk);color:var(--asphalt);font-weight:800;font-size:14px;padding:10px 16px;border-radius:999px;box-shadow:24px 0 24px 8px var(--asphalt)}
+.pm-view{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.pm-track{white-space:nowrap}
+.pm-set{display:inline-flex;gap:14px;padding-right:14px;vertical-align:middle}
+.pill{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:999px;background:#262626;border:1px solid #333;color:var(--chalk);text-decoration:none;font-weight:800;font-size:19px;transition:background-color .2s,border-color .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.pill:hover{background:#303030;border-color:var(--signal);transform:translateY(-3px)}
+.pill img{display:block;height:24px;width:auto}
+.pill img.inv{filter:invert(1)}
+.pill img.dc{height:28px}
+
+/* cursor: exhaust sparks + lock-on ring */
+.cur-lock{width:46px;height:46px;margin:-23px 0 0 -23px;opacity:0;transform-origin:center;transition:opacity .2s}
+.cur-lock svg{display:block;width:100%;height:100%;animation:spin 3s linear infinite;transition:transform .25s cubic-bezier(.2,.8,.2,1);transform:scale(.6)}
+.cur-lock.on{opacity:1}
+.cur-lock.on svg{transform:scale(1)}
+@keyframes spin{to{rotate:360deg}}
+.fx{position:fixed;inset:0;width:100vw;height:100vh;z-index:9998;pointer-events:none}
+
+/* race car rides the rev bar */
+.revbar{position:relative;overflow:visible}
+.revcar{position:absolute;top:-9px;left:0;width:34px;height:16px;pointer-events:none;will-change:transform;transition:opacity .3s}
+.revcar svg{display:block}
+
+/* cars lapping the bottom of the hero */
+.lane{position:relative;height:34px;z-index:1;overflow:hidden}
+.lane::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed #D6D6D6}
+.lane .car{position:absolute;left:0;top:7px;width:52px;height:20px;transform:translateX(-80px)}
+.anim .lane .car{animation:lap 7s linear infinite}
+.anim .lane .car.c2{animation-duration:9.5s;animation-delay:-3s;top:9px}
+.anim .lane .car.c3{animation-duration:12s;animation-delay:-7s;top:5px}
+@keyframes lap{from{transform:translateX(-80px)}to{transform:translateX(calc(100vw + 40px))}}
+
+/* headings: words drive in */
+.js h2.disp.rv{opacity:1;transform:none}
+.js h2.disp .w{display:inline-block;opacity:0;transform:translateX(-46px) skewX(-22deg);filter:blur(6px);transition:opacity .6s,transform .7s cubic-bezier(.15,.85,.2,1),filter .6s;transition-delay:calc(var(--i,0) * 60ms)}
+.js h2.disp.in .w{opacity:1;transform:none;filter:none}
+
+/* dotted grid on light sections, drifting with the mouse */
+#prizes,#schedule,#faq,#about{background-image:radial-gradient(rgba(26,26,26,.13) 1.2px,transparent 1.3px);background-size:22px 22px;background-position:var(--gx,0) var(--gy,0)}
+
+/* countdown digits slide on change */
+.countdown b.tick{animation:tick .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes tick{from{transform:translateY(-40%);opacity:.2}to{transform:none;opacity:1}}
+
+/* FAQ answers slide open */
+.anim .faq details[open] p{animation:open .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes open{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* hero headline eases away as you scroll */
+.hero-head{will-change:transform}
+@media (max-width:600px){.pm-tag{display:none}.pill{height:44px;font-size:17px;padding:0 16px}}
 @media (max-width:960px){.nav-pill{display:none}}
 @media (max-width:600px){
   .tk-when,.tk-ctrl,.tk-all{display:none}
@@ -341,6 +401,8 @@ html.has-cursor,html.has-cursor *{cursor:none !important}
   .nav-pill i{animation:none}
   .tk-item{transition:none}
   .btn,.btn::after{transition:none}
+  .js h2.disp .w{opacity:1;transform:none;filter:none;transition:none}
+  .countdown b.tick{animation:none}
 }
 
 @media (max-width:960px){
@@ -352,6 +414,7 @@ html.has-cursor,html.has-cursor *{cursor:none !important}
   .specs li:nth-child(-n+2){border-bottom:1px solid var(--line-d)}
   .tracks{grid-template-columns:repeat(2,minmax(0,1fr))}
   .extras{grid-template-columns:minmax(0,1fr)}
+  .extra.wide{grid-column:auto}
   .tower li{grid-template-columns:52px minmax(0,1fr);gap:4px 16px}
   .tower li p{grid-column:2}
   .sponsor .ctas{justify-content:flex-start}
@@ -403,7 +466,7 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
     </nav>
     <span class="nav-pill" id="nav-pill"><i aria-hidden="true"></i><b id="np-t">--</b> to kickoff</span>
   </div>
-  <div class="revbar" aria-hidden="true"><i id="revbar"></i></div>
+  <div class="revbar" aria-hidden="true"><i id="revbar"></i><span class="revcar" id="revcar"><svg viewBox="0 0 52 20" width="34" height="14"><path d="M3 14 L6 8 L18 6 L26 2 L38 3 L46 8 L50 10 L50 14 Z" fill="#FF2E4D"/><circle cx="13" cy="15" r="4" fill="#111" stroke="#fff" stroke-width="1.5"/><circle cx="40" cy="15" r="4" fill="#111" stroke="#fff" stroke-width="1.5"/></svg></span></div>
 </header>
 
 <main id="top">
@@ -439,12 +502,18 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
         </div>
       </div>
     </div>
+    <div class="lane" aria-hidden="true"><svg class="car c1" viewBox="0 0 52 20" aria-hidden="true"><path d="M3 14 L6 8 L18 6 L26 2 L38 3 L46 8 L50 10 L50 14 Z" fill="#FF2E4D"/><rect x="40" y="5" width="6" height="3" fill="#fff" opacity=".7"/><circle cx="13" cy="15" r="4" fill="#1A1A1A" stroke="#fff" stroke-width="1.5"/><circle cx="40" cy="15" r="4" fill="#1A1A1A" stroke="#fff" stroke-width="1.5"/></svg><svg class="car c2" viewBox="0 0 52 20" aria-hidden="true"><path d="M3 14 L6 8 L18 6 L26 2 L38 3 L46 8 L50 10 L50 14 Z" fill="#1A1A1A"/><rect x="40" y="5" width="6" height="3" fill="#fff" opacity=".7"/><circle cx="13" cy="15" r="4" fill="#1A1A1A" stroke="#fff" stroke-width="1.5"/><circle cx="40" cy="15" r="4" fill="#1A1A1A" stroke="#fff" stroke-width="1.5"/></svg><svg class="car c3" viewBox="0 0 52 20" aria-hidden="true"><path d="M3 14 L6 8 L18 6 L26 2 L38 3 L46 8 L50 10 L50 14 Z" fill="#2BD96B"/><rect x="40" y="5" width="6" height="3" fill="#fff" opacity=".7"/><circle cx="13" cy="15" r="4" fill="#1A1A1A" stroke="#fff" stroke-width="1.5"/><circle cx="40" cy="15" r="4" fill="#1A1A1A" stroke="#fff" stroke-width="1.5"/></svg></div>
     <div class="checker move" aria-hidden="true"></div>
   </div>
 
   <div class="ribbons" aria-hidden="true">
     <div class="rib rib-a"><div class="rib-track" data-dir="-1"><span>Build anything <em>&#10022;</em> Use any AI <em>&#10022;</em> 48 hours <em>&#10022;</em> Free <em>&#10022;</em> April 2&ndash;4 <em>&#10022;</em></span></div></div>
     <div class="rib rib-b"><div class="rib-track" data-dir="1"><span>HackOverdrive <em>&#10022;</em> $13,500 in prizes <em>&#10022;</em> Teams of 1&ndash;4 <em>&#10022;</em> Online <em>&#10022;</em></span></div></div>
+  </div>
+
+  <div class="pmarq">
+    <span class="pm-tag">Prize partners</span>
+    <div class="pm-view"><div class="rib-track pm-track" data-dir="-1" data-speed="0.7"><div class="pm-set"><a class="pill" href="https://www.datacamp.com/donates" target="_blank" rel="noopener"><img class="dc" src="datacamp-donates-logo-white.png" alt="DataCamp Donates" width="118" height="30"></a><a class="pill" href="https://adaptionlabs.ai" target="_blank" rel="noopener"><img src="adaption-logo.svg" alt="Adaption" width="102" height="24"></a><a class="pill" href="https://codecrafters.io" target="_blank" rel="noopener"><img src="codecrafters-logo.svg" alt="CodeCrafters" width="188" height="24"></a><a class="pill" href="https://brilliant.org" target="_blank" rel="noopener"><img class="inv" src="brilliant-logo.svg" alt="Brilliant" width="101" height="24"></a><a class="pill" href="https://n8n.io" target="_blank" rel="noopener"><img src="icon-n8n.svg" alt="" width="24" height="24">n8n</a><a class="pill" href="https://www.sololearn.com" target="_blank" rel="noopener"><img src="icon-sololearn.svg" alt="" width="24" height="24">Sololearn</a><a class="pill cc" href="https://codecombat.com" target="_blank" rel="noopener">CodeCombat</a></div></div></div>
   </div>
 
   <div class="specs">
@@ -498,6 +567,9 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
         <div class="extra"><a href="https://brilliant.org" target="_blank" rel="noopener"><img src="brilliant-logo.svg" alt="Brilliant" width="110" height="26"></a><p>Twenty winners get six months of Brilliant Premium, with interactive lessons in math, coding and AI.</p></div>
         <div class="extra"><a href="https://www.datacamp.com/donates" target="_blank" rel="noopener"><img class="dc" src="datacamp-donates-logo.png" alt="DataCamp Donates" width="133" height="34"></a><p>We're giving out 100 free DataCamp licenses, each with a year of courses in data science, Python and AI.</p></div>
         <div class="extra"><a href="https://adaptionlabs.ai" target="_blank" rel="noopener"><img class="inv" src="adaption-logo.svg" alt="Adaption" width="110" height="26"></a><p>Every participant who signs up through our link gets 1,250 Adaption credits, plus a live workshop with the Adaption team on March 30.</p></div>
+        <div class="extra"><a class="brand" href="https://n8n.io" target="_blank" rel="noopener"><img src="icon-n8n.svg" alt="" width="26" height="26">n8n</a><p>300 participants can claim a free month of n8n Cloud Pro to build AI agents and automations.</p></div>
+        <div class="extra"><a class="brand" href="https://www.sololearn.com" target="_blank" rel="noopener"><img src="icon-sololearn.svg" alt="" width="26" height="26">Sololearn</a><p>Every participant gets three months of Sololearn PRO for learning to code, even from your phone.</p></div>
+        <div class="extra"><a class="brand cc" href="https://codecombat.com" target="_blank" rel="noopener">CodeCombat</a><p>We're giving out 15 CodeCombat Premium licenses for learning Python and JavaScript through games.</p></div>
       </div>
       <p class="note">Projected amounts, based on a $13,500 prize goal. Final amounts are announced as sponsors confirm. A team can win one of the three main prizes, and track prizes stack on top.</p>
     </div>
@@ -597,6 +669,9 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
         <a class="logo" href="https://brilliant.org" target="_blank" rel="noopener"><img class="inv" src="brilliant-logo.svg" alt="Brilliant" width="101" height="24"></a>
         <a class="logo" href="https://www.datacamp.com/donates" target="_blank" rel="noopener"><img class="dc" src="datacamp-donates-logo-white.png" alt="DataCamp Donates" width="118" height="30"></a>
         <a class="logo" href="https://adaptionlabs.ai" target="_blank" rel="noopener"><img src="adaption-logo.svg" alt="Adaption" width="102" height="24"></a>
+        <a class="logo txt" href="https://n8n.io" target="_blank" rel="noopener"><img src="icon-n8n.svg" alt="" width="22" height="22">n8n</a>
+        <a class="logo txt" href="https://www.sololearn.com" target="_blank" rel="noopener"><img src="icon-sololearn.svg" alt="" width="22" height="22">Sololearn</a>
+        <a class="logo txt cc" href="https://codecombat.com" target="_blank" rel="noopener">CodeCombat</a>
       </div>
     </div>
   </section>
@@ -623,13 +698,20 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
   var gantry = document.getElementById("gantry");
   if (!reduce && gantry) gantry.classList.add("lit");
   function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function set(id, v){
+    var el = document.getElementById(id);
+    if (el.textContent === v) return;
+    var first = el.textContent === "--";
+    el.textContent = v;
+    if (!first && !reduce) { el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick"); }
+  }
   function tick(){
     var ms = Math.max(0, KICKOFF - Date.now());
     var secs = Math.floor(ms / 1000);
-    document.getElementById("cd-d").textContent = Math.floor(secs / 86400);
-    document.getElementById("cd-h").textContent = pad(Math.floor(secs / 3600) % 24);
-    document.getElementById("cd-m").textContent = pad(Math.floor(secs / 60) % 60);
-    document.getElementById("cd-s").textContent = pad(secs % 60);
+    set("cd-d", String(Math.floor(secs / 86400)));
+    set("cd-h", pad(Math.floor(secs / 3600) % 24));
+    set("cd-m", pad(Math.floor(secs / 60) % 60));
+    set("cd-s", pad(secs % 60));
     // Changing numbers aren't motion, so this ticks even with reduced motion on.
     // Schedule each tick just after the next whole second so none get skipped or doubled.
     if (ms > 0) setTimeout(tick, (ms % 1000) + 20);
@@ -697,10 +779,14 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
   /* ---- header shadow, rev bar, lap line ---- */
   var topbar = document.getElementById("topbar"), rev = document.getElementById("revbar");
   var tower = document.querySelector(".tower");
+  var revcar = document.getElementById("revcar"), heroHead = document.querySelector(".hero-head");
   function onScroll(){
     var y = window.scrollY, h = root.scrollHeight - innerHeight;
     topbar.classList.toggle("scrolled", y > 8);
-    rev.style.transform = "scaleX(" + (h > 0 ? y / h : 0) + ")";
+    var pr = h > 0 ? y / h : 0;
+    rev.style.transform = "scaleX(" + pr + ")";
+    if (revcar) { revcar.style.transform = "translateX(" + (pr * (innerWidth - 34)) + "px)"; revcar.style.opacity = y > 8 ? 1 : 0; }
+    if (heroHead && !reduce && y < innerHeight) heroHead.style.transform = "translateY(" + (y * 0.18) + "px)";
     if (tower) {
       var r = tower.getBoundingClientRect();
       tower.style.setProperty("--p", clamp((innerHeight * 0.85 - r.top) / r.height, 0, 1));
@@ -754,11 +840,27 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
   }
   pill(); setInterval(pill, 1000);
 
+  /* ---- headings: wrap each word so they can drive in one by one ---- */
+  document.querySelectorAll("section h2.disp").forEach(function(h){
+    var i = 0;
+    Array.prototype.slice.call(h.childNodes).forEach(function(n){
+      if (n.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function(part){
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          var w = document.createElement("span"); w.className = "w"; w.style.setProperty("--i", i++); w.textContent = part; frag.appendChild(w);
+        });
+        h.replaceChild(frag, n);
+      } else if (n.nodeType === 1) { n.classList.add("w"); n.style.setProperty("--i", i++); }
+    });
+  });
+
   /* ---- scroll reveals ---- */
   var groups = [
     ["section h2.disp"], ["section .intro"], [".rule > div:first-child > p"], [".telemetry"],
     [".extra"], [".track"], [".tower li"], [".faq details"], [".signup-copy p", ".form"],
-    [".about-body p"], [".sponsor p", ".sponsor .ctas"], [".partners > *"], [".note"]
+    [".about-body p"], [".sponsor p", ".sponsor .ctas"], [".partners > *"], [".note"], [".specs li"]
   ];
   var rv = [];
   groups.forEach(function(g){
@@ -808,8 +910,13 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
   var tracks = Array.prototype.slice.call(document.querySelectorAll(".rib-track"));
   tracks.forEach(function(t){
     var unit = t.firstElementChild;
-    while (t.scrollWidth < t.parentNode.offsetWidth * 2 + unit.offsetWidth) t.appendChild(unit.cloneNode(true));
+    while (t.scrollWidth < t.parentNode.offsetWidth * 2 + unit.offsetWidth) {
+      var c = unit.cloneNode(true); c.setAttribute("aria-hidden", "true");
+      c.querySelectorAll("a").forEach(function(a){ a.tabIndex = -1; });
+      t.appendChild(c);
+    }
     t._unit = unit.offsetWidth; t._off = 0;
+    t.addEventListener("mouseenter", function(){ t._slow = true; }); t.addEventListener("mouseleave", function(){ t._slow = false; });
   });
   var lastY = window.scrollY, boost = 0, lastT = performance.now();
   (function ribbons(now){
@@ -817,7 +924,7 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
     var dy = Math.abs(window.scrollY - lastY); lastY = window.scrollY;
     boost = boost * 0.9 + dy * 0.6;
     tracks.forEach(function(t){
-      t._off = (t._off + (60 + boost * 18) * dt) % t._unit;
+      t._off = (t._off + (60 + boost * 18) * (+t.dataset.speed || 1) * (t._slow ? 0.15 : 1) * dt) % t._unit;
       var x = t.dataset.dir === "1" ? -t._unit + t._off : -t._off;
       t.style.transform = "translate3d(" + x + "px,0,0)";
     });
@@ -862,23 +969,93 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
     requestAnimationFrame(speed);
   })(sT);
 
+  /* ---- shared spark layer: cursor exhaust, clicks, the podium ---- */
+  var fx = (function(){
+    var c = document.createElement("canvas"); c.className = "fx"; c.setAttribute("aria-hidden", "true"); document.body.appendChild(c);
+    var g = c.getContext("2d"), ps = [], running = false, d = 1;
+    function fit(){ d = Math.min(2, window.devicePixelRatio || 1); c.width = innerWidth * d; c.height = innerHeight * d; g.setTransform(d, 0, 0, d, 0, 0); }
+    fit(); addEventListener("resize", fit);
+    var COLS = ["#FF2E4D", "#FF2E4D", "#FF8A3D", "#FFD23F", "#FFFFFF"];
+    function loop(){
+      g.clearRect(0, 0, innerWidth, innerHeight);
+      for (var i = ps.length - 1; i >= 0; i--) {
+        var p = ps[i]; p.x += p.vx; p.y += p.vy; p.vy += p.gr; p.vx *= 0.96; p.vy *= 0.96; p.life -= p.decay;
+        if (p.life <= 0) { ps.splice(i, 1); continue; }
+        g.globalAlpha = p.life; g.fillStyle = p.c; var sz = p.s * (0.4 + p.life * 0.6); g.fillRect(p.x - sz / 2, p.y - sz / 2, sz, sz);
+      }
+      g.globalAlpha = 1;
+      if (ps.length) requestAnimationFrame(loop); else { running = false; g.clearRect(0, 0, innerWidth, innerHeight); }
+    }
+    return { ok: true, spark: function(x, y, vx, vy, kind){
+      if (ps.length > 400) return;
+      ps.push({ x: x, y: y, vx: vx, vy: vy, gr: kind === 2 ? 0.18 : kind === 1 ? 0.08 : 0, s: kind === 2 ? 7 : kind === 1 ? 4 : 3 + Math.random() * 2,
+                life: 1, decay: kind === 2 ? 0.012 : 0.035 + Math.random() * 0.03, c: COLS[Math.floor(Math.random() * COLS.length)] });
+      if (!running) { running = true; requestAnimationFrame(loop); }
+    } };
+  })();
+
+  /* ---- confetti from the top step when the podium rises ---- */
+  var p1 = document.querySelector(".step.p1");
+  if (p1 && "IntersectionObserver" in window) {
+    var pio = new IntersectionObserver(function(en){
+      if (!en[0].isIntersecting) return; pio.disconnect();
+      setTimeout(function(){
+        var r = p1.getBoundingClientRect();
+        for (var k = 0; k < 90; k++) { var a = -Math.PI / 2 + (Math.random() - 0.5) * 1.8, v = 5 + Math.random() * 8;
+          fx.spark(r.left + r.width / 2 + (Math.random() - 0.5) * r.width * 0.6, r.top + 10, Math.cos(a) * v, Math.sin(a) * v, 2); }
+      }, 1100);
+    }, { threshold: 0.6 });
+    pio.observe(p1);
+  }
+
+  /* ---- dotted grid drifts with the mouse ---- */
+  if (fine) addEventListener("pointermove", function(e){
+    root.style.setProperty("--gx", (e.clientX / innerWidth - 0.5) * -14 + "px");
+    root.style.setProperty("--gy", (e.clientY / innerHeight - 0.5) * -14 + "px");
+  }, { passive: true });
+
   if (!fine) return; // touch screens: no cursor, tilt or magnets
 
-  /* ---- custom cursor: red arrow ---- */
+  /* ---- custom cursor: a race-car arrow that leans into turns, sheds exhaust sparks, and locks on to things you can click ---- */
   root.classList.add("has-cursor");
   var arrow = document.createElement("div"); arrow.className = "cur cur-arrow";
-  arrow.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M2 2 L21 10 L12.5 12.5 L10 21 Z" fill="#FF2E4D" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>';
-  document.body.appendChild(arrow);
+  arrow.innerHTML = '<svg width="26" height="26" viewBox="0 0 26 26"><path d="M3 3 L23 11 L14 13.5 L11 23 Z" fill="#FF2E4D" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M3 3 L14 13.5" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg>';
+  var lock = document.createElement("div"); lock.className = "cur cur-lock";
+  lock.innerHTML = '<svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="20" fill="none" stroke="#FF2E4D" stroke-width="2.5" stroke-dasharray="9 7"/><path d="M23 0v6M23 40v6M0 23h6M40 23h6" stroke="#FF2E4D" stroke-width="2.5"/></svg>';
+  document.body.appendChild(lock); document.body.appendChild(arrow);
+  var px = -100, py = -100, vx = 0, vy = 0, ang = 0, lx = -100, ly = -100, hotEl = null, lastMove = 0;
   addEventListener("pointermove", function(e){
     if (e.pointerType !== "mouse") return;
-    arrow.style.transform = "translate(" + (e.clientX - 2) + "px," + (e.clientY - 2) + "px)";
-    var hot = e.target.closest && e.target.closest("a,button,summary,input,select,label,textarea");
-    arrow.classList.toggle("hot", !!hot);
+    var nx = e.clientX, ny = e.clientY, now = performance.now();
+    vx = vx * 0.6 + (nx - px) * 0.4; vy = vy * 0.6 + (ny - py) * 0.4;
+    px = nx; py = ny; lastMove = now;
+    var sp = Math.hypot(vx, vy);
+    if (sp > 6 && fx.ok) {
+      var n = Math.min(4, Math.floor(sp / 7));
+      for (var k = 0; k < n; k++) fx.spark(px - vx * 0.4 + (Math.random() - 0.5) * 6, py - vy * 0.4 + (Math.random() - 0.5) * 6, -vx * 0.08 + (Math.random() - 0.5) * 1.2, -vy * 0.08 + (Math.random() - 0.5) * 1.2, 0);
+    }
+    hotEl = e.target.closest && e.target.closest("a,button,summary,select,label,.pill");
+    lock.classList.toggle("on", !!hotEl); arrow.classList.toggle("hot", !!hotEl);
   }, { passive: true });
-  addEventListener("pointerdown", function(){ arrow.classList.add("press"); });
+  addEventListener("pointerdown", function(){
+    arrow.classList.add("press");
+    for (var k = 0; k < 18; k++) { var a = Math.random() * Math.PI * 2, v = 2 + Math.random() * 4; fx.spark(px, py, Math.cos(a) * v, Math.sin(a) * v, 1); }
+  });
   addEventListener("pointerup", function(){ arrow.classList.remove("press"); });
-  document.addEventListener("mouseleave", function(){ arrow.style.opacity = 0; });
-  document.addEventListener("mouseenter", function(){ arrow.style.opacity = ""; });
+  document.addEventListener("mouseleave", function(){ arrow.style.opacity = lock.style.opacity = 0; });
+  document.addEventListener("mouseenter", function(){ arrow.style.opacity = lock.style.opacity = ""; });
+  (function steer(now){
+    // lean toward the direction of travel, ease back to straight when the mouse stops
+    var target = Math.hypot(vx, vy) > 2 && now - lastMove < 120 ? clamp(Math.atan2(vy, vx) * 180 / Math.PI - 22, -60, 60) * 0.35 : 0;
+    ang += (target - ang) * 0.15;
+    arrow.style.transform = "translate(" + (px - 3) + "px," + (py - 3) + "px) rotate(" + ang + "deg)";
+    if (hotEl) { var r = hotEl.getBoundingClientRect(); var tx = r.left + r.width / 2, ty = r.top + r.height / 2;
+      lx += ((px * 0.6 + tx * 0.4) - lx) * 0.25; ly += ((py * 0.6 + ty * 0.4) - ly) * 0.25; }
+    else { lx += (px - lx) * 0.3; ly += (py - ly) * 0.3; }
+    lock.style.transform = "translate(" + lx + "px," + ly + "px)";
+    if (now - lastMove > 100) { vx *= 0.8; vy *= 0.8; }
+    requestAnimationFrame(steer);
+  })(performance.now());
 
   /* ---- 3D tilt on the start lights and track cards ---- */
   document.querySelectorAll(".tilt, .track").forEach(function(el){
