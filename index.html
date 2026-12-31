@@ -237,25 +237,11 @@ footer a{color:var(--fog);padding:8px 8px}
 footer a:hover{color:var(--signal)}
 
 /* ================= motion layer ================= */
-section{scroll-margin-top:112px}
+section{scroll-margin-top:80px}
 
-/* sticky header: event ticker + nav + rev bar */
+/* sticky header: nav + rev bar */
 .topbar{position:sticky;top:0;z-index:50;transition:box-shadow .3s}
 .topbar.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.ticker{background:#000;color:var(--fog);font-size:14px;border-bottom:1px solid #222}
-.ticker-row{display:flex;align-items:center;gap:14px;min-height:36px}
-.tk-tag{flex:none;background:var(--signal);color:var(--asphalt);font-stretch:125%;font-weight:900;font-style:italic;text-transform:uppercase;font-size:12px;padding:3px 9px;transform:skewX(-10deg)}
-.tk-body{flex:1;min-width:0;overflow:hidden;position:relative;height:22px}
-.tk-item{position:absolute;inset:0;display:flex;gap:12px;align-items:center;white-space:nowrap;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s}
-.tk-item b{color:var(--chalk);font-weight:700}
-.tk-item.out{transform:translateY(-110%);opacity:0}
-.tk-item.wait{transform:translateY(110%);opacity:0;transition:none}
-.tk-when{margin-left:auto;font-variant-numeric:tabular-nums}
-.tk-ctrl{display:flex;align-items:center;gap:2px;flex:none;font-variant-numeric:tabular-nums}
-.tk-ctrl button{background:none;border:0;color:var(--fog);font:inherit;font-size:16px;padding:4px 8px;cursor:pointer}
-.tk-ctrl button:hover{color:var(--signal)}
-.tk-all{flex:none;color:var(--chalk);text-decoration:none;font-weight:700;padding:4px 0}
-.tk-all:hover{color:var(--signal)}
 .nav-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-d);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--fog);white-space:nowrap}
 .nav-pill b{color:var(--chalk);font-variant-numeric:tabular-nums}
 .nav-pill i{width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 0 rgba(255,46,77,.6);animation:pulse 1.6s infinite}
@@ -384,9 +370,77 @@ html.has-cursor,html.has-cursor *{cursor:none !important}
 /* hero headline eases away as you scroll */
 .hero-head{will-change:transform}
 @media (max-width:600px){.pm-tag{display:none}.pill{height:44px;font-size:17px;padding:0 16px}}
+
+/* season calendar */
+.cal{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.6fr);gap:32px;align-items:start;margin:8px 0 72px}
+.nx-card,.nx{position:relative}
+#nx-card{background:var(--asphalt);color:var(--chalk);padding:24px;box-shadow:10px 10px 0 var(--signal);position:sticky;top:100px}
+.nx-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.nx-tag{background:var(--signal);color:var(--asphalt);font-stretch:125%;font-weight:900;font-style:italic;text-transform:uppercase;font-size:12px;padding:3px 9px;transform:skewX(-10deg)}
+.nx-ctrl{display:flex;align-items:center;gap:2px;color:var(--fog);font-size:14px;font-variant-numeric:tabular-nums}
+.nx-ctrl button{background:none;border:0;color:var(--fog);font:inherit;font-size:18px;padding:4px 10px;cursor:pointer}
+.nx-ctrl button:hover{color:var(--signal)}
+.nx{min-height:190px}
+.nx-away{margin:0 0 6px;color:var(--signal);font-weight:800;font-stretch:112%;font-style:italic;text-transform:uppercase;font-size:14px;letter-spacing:.02em}
+#nx-name{margin:0 0 8px;font-stretch:125%;font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(24px,2.4vw,32px);line-height:1.05}
+.nx-when{margin:0 0 10px;font-weight:700;color:var(--chalk)}
+.nx-note{margin:0;color:var(--fog);font-size:16px}
+.nx.swap-l{animation:swapl .5s cubic-bezier(.2,.8,.2,1)}
+.nx.swap-r{animation:swapr .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes swapl{from{opacity:0;transform:translateX(40px) skewX(-8deg)}to{opacity:1;transform:none}}
+@keyframes swapr{from{opacity:0;transform:translateX(-40px) skewX(8deg)}to{opacity:1;transform:none}}
+#ics{margin:22px 0 0 6px;font-size:16px}
+.cal-months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cal-month{position:relative;background:var(--chalk);border:2px solid var(--asphalt);padding:16px 16px 14px}
+.cal-month h4{margin:0 0 10px;font-stretch:112%;font-weight:900;font-style:italic;text-transform:uppercase;font-size:17px}
+.cal-flag{position:absolute;top:12px;right:-8px;margin:0;background:var(--signal);color:var(--asphalt);font-weight:800;font-size:12px;padding:4px 10px;transform:skewX(-10deg);box-shadow:3px 3px 0 var(--asphalt)}
+.cal-month.reg{box-shadow:6px 6px 0 var(--signal)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.cal-wd{font-size:11px;font-weight:700;color:var(--smoke);padding-bottom:4px}
+.cal-day{font:inherit;font-size:13px;line-height:1;padding:7px 0;color:var(--asphalt);background:none;border:0;border-radius:0;font-variant-numeric:tabular-nums}
+.cal-day.pad{visibility:hidden}
+.cal-day.ev{position:relative;background:var(--asphalt);color:var(--chalk);font-weight:800;cursor:pointer;transition:transform .2s,background-color .2s}
+.cal-day.ev::after{content:"";position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:var(--signal)}
+.cal-day.ev:hover{transform:scale(1.15);background:var(--signal);color:var(--asphalt)}
+.cal-day.ev.sel{background:var(--signal);color:var(--asphalt);box-shadow:0 0 0 2px var(--asphalt)}
+.cal-day.wk{background:repeating-linear-gradient(135deg,var(--asphalt) 0 6px,#333 6px 12px)}
+.cal-day.wk.sel{background:var(--signal)}
+.anim .cal-day.ev::after{animation:pulse 1.6s infinite}
+.js .cal-month .cal-day:not(.pad){opacity:0;transform:scale(.4);transition:opacity .3s,transform .4s cubic-bezier(.2,1.4,.4,1);transition-delay:var(--k,0s)}
+.js .cal-month.in .cal-day{opacity:1;transform:none}
+.js .cal-month.in .cal-day.ev:hover{transform:scale(1.15)}
+.weekend{margin-bottom:8px}
+.sub-h{margin:0 0 8px;font-stretch:125%;font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(26px,3vw,38px);line-height:1}
+
+/* fiscal sponsor row */
+.partners.fiscal{margin-top:0;border-top:0;padding-top:0}
+.fs-note{color:var(--fog);font-size:14px}
+
+/* giant outlined word that slides behind the sponsor section */
+#sponsor{position:relative;overflow:hidden}
+#sponsor .wrap{position:relative;z-index:1}
+.ghost{position:absolute;left:0;top:50%;transform:translateY(-50%);white-space:nowrap;pointer-events:none}
+.ghost span{display:inline-block;font-stretch:125%;font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(120px,16vw,240px);line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.07);will-change:transform}
+
+/* tracks fly in from alternating sides, schedule rows slide in */
+.js .track.rv{transform:translateY(60px) rotate(-3deg)}
+.js .track.rv:nth-child(even){transform:translateY(60px) rotate(3deg)}
+.js .track.rv.in{transform:none}
+.js .tower li.rv{transform:translateX(-50px)}
+.js .tower li.rv.in{transform:none}
+.js .extra.rv{transform:translateY(40px) scale(.96)}
+.js .extra.rv.in{transform:none}
+.js .faq details.rv{transform:translateX(-40px)}
+.js .faq details.rv.in{transform:none}
+.track .num{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.track:hover .num{transform:translateX(8px) skewX(-10deg)}
+.extra{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.extra:hover{transform:translateY(-4px)}
+
+@media (max-width:960px){.cal{grid-template-columns:minmax(0,1fr)}#nx-card{position:relative;top:0}}
+@media (max-width:600px){.cal-months{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:960px){.nav-pill{display:none}}
 @media (max-width:600px){
-  .tk-when,.tk-ctrl,.tk-all{display:none}
   .ribbons{height:140px}.rib-a{top:24px}.rib-b{top:70px}
 }
 
@@ -399,10 +453,11 @@ html.has-cursor,html.has-cursor *{cursor:none !important}
   .js .weights .bar i{transform:none}
   .js h2.disp .struck::after{transform:rotate(-4deg)}
   .nav-pill i{animation:none}
-  .tk-item{transition:none}
   .btn,.btn::after{transition:none}
   .js h2.disp .w{opacity:1;transform:none;filter:none;transition:none}
   .countdown b.tick{animation:none}
+  .js .cal-month .cal-day{opacity:1;transform:none;transition:none}
+  .nx.swap-l,.nx.swap-r{animation:none}
 }
 
 @media (max-width:960px){
@@ -443,14 +498,6 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
 </head>
 <body>
 <header class="topbar" id="topbar">
-  <div class="ticker">
-    <div class="wrap ticker-row">
-      <span class="tk-tag">Next up</span>
-      <div class="tk-body" id="tk-body" aria-live="polite"></div>
-      <span class="tk-ctrl"><button type="button" id="tk-prev" aria-label="Previous event">&larr;</button><span id="tk-pos">1/5</span><button type="button" id="tk-next" aria-label="Next event">&rarr;</button></span>
-      <a class="tk-all" href="#schedule">Full schedule &rarr;</a>
-    </div>
-  </div>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="HackOverdrive home">
       <svg width="32" height="32" viewBox="0 0 120 120" aria-hidden="true"><path d="M28.9 95.1 A44 44 0 1 1 91.1 95.1" fill="none" stroke="#F2F3F5" stroke-width="11" stroke-linecap="round"/><path d="M101.3 49 A44 44 0 0 1 91.1 95.1" fill="none" stroke="#FF2E4D" stroke-width="11" stroke-linecap="round"/><line x1="60" y1="64" x2="95.7" y2="77" stroke="#FF2E4D" stroke-width="9" stroke-linecap="round"/><circle cx="60" cy="64" r="9" fill="#F2F3F5"/></svg>
@@ -460,7 +507,7 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
       <a href="#rules">How it works</a>
       <a href="#prizes">Prizes</a>
       <a href="#tracks">Tracks</a>
-      <a href="#schedule">Schedule</a>
+      <a href="#schedule">Calendar</a>
       <a href="#faq">FAQ</a>
       <a href="#sponsor">Sponsor</a>
     </nav>
@@ -512,8 +559,8 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
   </div>
 
   <div class="pmarq">
-    <span class="pm-tag">Prize partners</span>
-    <div class="pm-view"><div class="rib-track pm-track" data-dir="-1" data-speed="0.7"><div class="pm-set"><a class="pill" href="https://www.datacamp.com/donates" target="_blank" rel="noopener"><img class="dc" src="datacamp-donates-logo-white.png" alt="DataCamp Donates" width="118" height="30"></a><a class="pill" href="https://adaptionlabs.ai" target="_blank" rel="noopener"><img src="adaption-logo.svg" alt="Adaption" width="102" height="24"></a><a class="pill" href="https://codecrafters.io" target="_blank" rel="noopener"><img src="codecrafters-logo.svg" alt="CodeCrafters" width="188" height="24"></a><a class="pill" href="https://brilliant.org" target="_blank" rel="noopener"><img class="inv" src="brilliant-logo.svg" alt="Brilliant" width="101" height="24"></a><a class="pill" href="https://n8n.io" target="_blank" rel="noopener"><img src="icon-n8n.svg" alt="" width="24" height="24">n8n</a><a class="pill" href="https://www.sololearn.com" target="_blank" rel="noopener"><img src="icon-sololearn.svg" alt="" width="24" height="24">Sololearn</a><a class="pill cc" href="https://codecombat.com" target="_blank" rel="noopener">CodeCombat</a></div></div></div>
+    <span class="pm-tag">Partners</span>
+    <div class="pm-view"><div class="rib-track pm-track" data-dir="-1" data-speed="0.7"><div class="pm-set"><a class="pill" href="https://www.datacamp.com/donates" target="_blank" rel="noopener"><img class="dc" src="datacamp-donates-logo-white.png" alt="DataCamp Donates" width="118" height="30"></a><a class="pill" href="https://adaptionlabs.ai" target="_blank" rel="noopener"><img src="adaption-logo.svg" alt="Adaption" width="102" height="24"></a><a class="pill" href="https://codecrafters.io" target="_blank" rel="noopener"><img src="codecrafters-logo.svg" alt="CodeCrafters" width="188" height="24"></a><a class="pill" href="https://brilliant.org" target="_blank" rel="noopener"><img class="inv" src="brilliant-logo.svg" alt="Brilliant" width="101" height="24"></a><a class="pill" href="https://n8n.io" target="_blank" rel="noopener"><img src="icon-n8n.svg" alt="" width="24" height="24">n8n</a><a class="pill" href="https://www.sololearn.com" target="_blank" rel="noopener"><img src="icon-sololearn.svg" alt="" width="24" height="24">Sololearn</a><a class="pill cc" href="https://codecombat.com" target="_blank" rel="noopener">CodeCombat</a><a class="pill" href="https://hackclub.com" target="_blank" rel="noopener"><img src="icon-hackclub.svg" alt="" width="24" height="24">Hack Club</a></div></div></div>
   </div>
 
   <div class="specs">
@@ -590,8 +637,25 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
 
   <section id="schedule" aria-labelledby="schedule-h">
     <div class="wrap">
-      <h2 class="disp" id="schedule-h">Race weekend</h2>
-      <p class="intro">All times Central. Workshops and the livestream happen on Discord, Zoom and YouTube.</p>
+      <h2 class="disp" id="schedule-h">The season calendar</h2>
+      <p class="intro">Every date between now and the podium. All times Central.</p>
+      <div class="cal">
+        <div class="nx" id="nx-card">
+          <div class="nx-top"><span class="nx-tag">Next up</span><span class="nx-ctrl"><button type="button" id="nx-prev" aria-label="Previous date">&larr;</button><span id="nx-pos">1 / 5</span><button type="button" id="nx-next" aria-label="Next date">&rarr;</button></span></div>
+          <div class="nx-body" id="nx" aria-live="polite">
+            <p class="nx-away" id="nx-away"></p>
+            <h3 id="nx-name">Registration opens</h3>
+            <p class="nx-when" id="nx-when">January 2027</p>
+            <p class="nx-note" id="nx-note"></p>
+          </div>
+          <button class="btn btn-signal" type="button" id="ics"><span>Add the dates to your calendar</span></button>
+        </div>
+        <div class="cal-months" id="cal-months"></div>
+      </div>
+      <div class="weekend">
+        <h3 class="sub-h">Race weekend, April 2&ndash;4</h3>
+        <p class="intro">Workshops and the livestream happen on Discord, Zoom and YouTube.</p>
+      </div>
       <ol class="tower">
         <li><span class="p" aria-hidden="true">01</span><time datetime="2027-04-02T18:00-05:00">Fri, April 2 · 6 pm</time><p><strong>Lights out: kickoff livestream.</strong> Rules, tracks, team matching. Hacking starts.</p></li>
         <li><span class="p" aria-hidden="true">02</span><time datetime="2027-04-03">Sat, April 3</time><p><strong>Workshops and mentor hours.</strong> Building AI agents, shipping fast, making a great demo video.</p></li>
@@ -648,13 +712,14 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
       <h2 class="disp" id="about-h">Who's behind it</h2>
       <div class="about-body">
         <p>HackOverdrive was started by <strong>Reyansh Maheshwari</strong>, a high school student in Houston, Texas, who wanted a hackathon where students compete using the AI tools they actually use.</p>
-        <p>An adult advisor oversees the event, adult judges and reviewers score every project, and adults never DM participants. Sign-up info is used only to send HackOverdrive updates and is never sold. The <a href="/privacy.html">privacy policy</a> has the details.</p>
+        <p>HackOverdrive is fiscally sponsored by <a href="https://hackclub.com" target="_blank" rel="noopener">Hack Club</a>, a 501(c)(3) nonprofit. An adult advisor oversees the event, adult judges and reviewers score every project, and adults never DM participants. Sign-up info is used only to send HackOverdrive updates and is never sold. The <a href="/privacy.html">privacy policy</a> has the details.</p>
         <p>Questions? Email <a href="mailto:hello@hackoverdrive.com">hello@hackoverdrive.com</a>.</p>
       </div>
     </div>
   </section>
 
   <section id="sponsor" class="dark" aria-labelledby="sponsor-h">
+    <div class="ghost" aria-hidden="true"><span id="ghost">HackOverdrive &#10022; HackOverdrive &#10022; HackOverdrive &#10022; HackOverdrive</span></div>
     <div class="wrap">
       <div class="sponsor">
         <div>
@@ -672,6 +737,11 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
         <a class="logo txt" href="https://n8n.io" target="_blank" rel="noopener"><img src="icon-n8n.svg" alt="" width="22" height="22">n8n</a>
         <a class="logo txt" href="https://www.sololearn.com" target="_blank" rel="noopener"><img src="icon-sololearn.svg" alt="" width="22" height="22">Sololearn</a>
         <a class="logo txt cc" href="https://codecombat.com" target="_blank" rel="noopener">CodeCombat</a>
+      </div>
+      <div class="partners fiscal">
+        <p>Fiscal sponsor</p>
+        <a class="logo txt" href="https://hackclub.com" target="_blank" rel="noopener"><img src="icon-hackclub.svg" alt="" width="22" height="22">Hack Club</a>
+        <span class="fs-note">HackOverdrive is fiscally sponsored by Hack Club, a 501(c)(3) nonprofit.</span>
       </div>
     </div>
   </section>
@@ -779,6 +849,7 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
   /* ---- header shadow, rev bar, lap line ---- */
   var topbar = document.getElementById("topbar"), rev = document.getElementById("revbar");
   var tower = document.querySelector(".tower");
+  var ghost = document.getElementById("ghost");
   var revcar = document.getElementById("revcar"), heroHead = document.querySelector(".hero-head");
   function onScroll(){
     var y = window.scrollY, h = root.scrollHeight - innerHeight;
@@ -786,6 +857,7 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
     var pr = h > 0 ? y / h : 0;
     rev.style.transform = "scaleX(" + pr + ")";
     if (revcar) { revcar.style.transform = "translateX(" + (pr * (innerWidth - 34)) + "px)"; revcar.style.opacity = y > 8 ? 1 : 0; }
+    if (ghost && !reduce) { var gr = ghost.parentNode.parentNode.getBoundingClientRect(); ghost.style.transform = "translateX(" + (-(innerHeight - gr.top) * 0.5) + "px)"; }
     if (heroHead && !reduce && y < innerHeight) heroHead.style.transform = "translateY(" + (y * 0.18) + "px)";
     if (tower) {
       var r = tower.getBoundingClientRect();
@@ -794,43 +866,87 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
   }
   addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); onScroll();
 
-  /* ---- event ticker ---- */
+  /* ---- calendar: next-up card, month grids, add-to-calendar ---- */
   var EVENTS = [
-    { name: "Registration opens", text: "January 2027" },
-    { name: "Live workshop with Adaption", t: Date.UTC(2027, 2, 30, 23, 0) },
-    { name: "Lights out: kickoff livestream", t: KICKOFF },
-    { name: "Checkered flag: submissions due", t: Date.UTC(2027, 3, 4, 23, 0) },
-    { name: "Podium: finals livestream", text: "Sun, April 11" }
+    { name: "Registration opens", text: "January 2027", note: "Sign up on this page and you'll get an email the day it opens." },
+    { name: "Live workshop with Adaption", t: Date.UTC(2027, 2, 30, 23, 0), end: Date.UTC(2027, 2, 31, 0, 0), note: "Learn to build with Adaption before the race starts." },
+    { name: "Lights out: kickoff livestream", t: KICKOFF, end: Date.UTC(2027, 3, 3, 0, 0), note: "Rules, tracks and team matching. Hacking starts." },
+    { name: "Checkered flag: submissions due", t: Date.UTC(2027, 3, 4, 23, 0), end: Date.UTC(2027, 3, 4, 23, 30), note: "Demo video and public GitHub repo on Devpost." },
+    { name: "Podium: finals livestream", date: [2027, 3, 11], text: "Sun, April 11", note: "Finalists demo live and winners are announced." }
   ];
   function when(e){
     if (e.text) return e.text;
     var s = new Date(e.t).toLocaleString("en-US", { timeZone: "America/Chicago", weekday: "short", month: "short", day: "numeric", hour: "numeric" });
-    s = s.replace(/,(?=[^,]*$)/, " ·").replace(" PM", " pm").replace(" AM", " am") + " CT";
-    var days = Math.ceil((e.t - Date.now()) / 864e5);
-    return days > 0 ? s + " · in " + days + " day" + (days === 1 ? "" : "s") : s;
+    return s.replace(/,(?=[^,]*$)/, " ·").replace(" PM", " pm").replace(" AM", " am") + " CT";
   }
-  var tkBody = document.getElementById("tk-body"), tkPos = document.getElementById("tk-pos"), tkIdx = 0, tkCur = null, tkHover = false;
-  function show(n){
-    tkIdx = (n + EVENTS.length) % EVENTS.length;
-    var el = document.createElement("div");
-    el.className = "tk-item" + (reduce || !tkCur ? "" : " wait");
-    var b = document.createElement("b"); b.textContent = EVENTS[tkIdx].name;
-    var w = document.createElement("span"); w.className = "tk-when"; w.textContent = when(EVENTS[tkIdx]);
-    el.appendChild(b); el.appendChild(w); tkBody.appendChild(el);
-    if (tkCur) { var old = tkCur; old.classList.add("out"); setTimeout(function(){ old.remove(); }, 500); }
-    tkCur = el;
-    if (el.classList.contains("wait")) { el.getBoundingClientRect(); el.classList.remove("wait"); }
-    tkPos.textContent = (tkIdx + 1) + "/" + EVENTS.length;
+  function away(e){
+    var t = e.t || (e.date ? Date.UTC(e.date[0], e.date[1], e.date[2], 17) : 0);
+    if (!t) return "";
+    var d = Math.ceil((t - Date.now()) / 864e5);
+    return d > 1 ? "in " + d + " days" : d === 1 ? "tomorrow" : d === 0 ? "today" : "done";
   }
-  show(0);
-  document.getElementById("tk-prev").addEventListener("click", function(){ show(tkIdx - 1); });
-  document.getElementById("tk-next").addEventListener("click", function(){ show(tkIdx + 1); });
-  var ticker = document.querySelector(".ticker");
-  ticker.addEventListener("mouseenter", function(){ tkHover = true; });
-  ticker.addEventListener("mouseleave", function(){ tkHover = false; });
-  ticker.addEventListener("focusin", function(){ tkHover = true; });
-  ticker.addEventListener("focusout", function(){ tkHover = false; });
-  if (!reduce) setInterval(function(){ if (!tkHover && !document.hidden) show(tkIdx + 1); }, 5000);
+  var nx = document.getElementById("nx"), nxName = document.getElementById("nx-name"), nxWhen = document.getElementById("nx-when"),
+      nxAway = document.getElementById("nx-away"), nxNote = document.getElementById("nx-note"), nxPos = document.getElementById("nx-pos");
+  var nIdx = 0;
+  // start on the first event that hasn't happened yet
+  for (var q = 1; q < EVENTS.length; q++) if (EVENTS[q].t && EVENTS[q].t < Date.now()) nIdx = q + 1;
+  nIdx = Math.min(nIdx, EVENTS.length - 1);
+  function showNext(n, dir){
+    nIdx = (n + EVENTS.length) % EVENTS.length;
+    var e = EVENTS[nIdx];
+    if (!reduce) { nx.classList.remove("swap-l", "swap-r"); void nx.offsetWidth; nx.classList.add(dir < 0 ? "swap-r" : "swap-l"); }
+    nxName.textContent = e.name; nxWhen.textContent = when(e); nxAway.textContent = away(e); nxNote.textContent = e.note;
+    nxPos.textContent = (nIdx + 1) + " / " + EVENTS.length;
+    document.querySelectorAll(".cal-day.ev").forEach(function(d){ d.classList.toggle("sel", +d.dataset.ev === nIdx); });
+  }
+  document.getElementById("nx-prev").addEventListener("click", function(){ showNext(nIdx - 1, -1); });
+  document.getElementById("nx-next").addEventListener("click", function(){ showNext(nIdx + 1, 1); });
+
+  // month grids, Jan–Apr 2027
+  var HITS = { "2-30": 1, "3-2": 2, "3-3": 2, "3-4": 3, "3-11": 4 };
+  var LABEL = { "2-30": "Adaption workshop", "3-2": "Kickoff", "3-3": "Workshops", "3-4": "Submissions due", "3-11": "Finals" };
+  var MONTHS = ["January", "February", "March", "April"];
+  var cal = document.getElementById("cal-months");
+  MONTHS.forEach(function(mName, m){
+    var box = document.createElement("div"); box.className = "cal-month" + (m === 0 ? " reg" : "");
+    var h = document.createElement("h4"); h.textContent = mName + " 2027"; box.appendChild(h);
+    if (m === 0) { var tag = document.createElement("p"); tag.className = "cal-flag"; tag.textContent = "Registration opens"; box.appendChild(tag); }
+    var g = document.createElement("div"); g.className = "cal-grid";
+    "SMTWTFS".split("").forEach(function(c){ var w = document.createElement("span"); w.className = "cal-wd"; w.textContent = c; g.appendChild(w); });
+    var first = new Date(Date.UTC(2027, m, 1)).getUTCDay(), days = new Date(Date.UTC(2027, m + 1, 0)).getUTCDate();
+    for (var b = 0; b < first; b++) { var e0 = document.createElement("span"); e0.className = "cal-day pad"; g.appendChild(e0); }
+    for (var d = 1; d <= days; d++) {
+      var key = m + "-" + d, el = document.createElement(HITS[key] != null ? "button" : "span");
+      el.className = "cal-day"; el.textContent = d; el.style.setProperty("--k", (first + d) * 0.012 + "s");
+      if (HITS[key] != null) {
+        el.type = "button"; el.className += " ev"; el.dataset.ev = HITS[key];
+        el.setAttribute("aria-label", mName + " " + d + ": " + LABEL[key]); el.title = LABEL[key];
+        if (m === 3 && d >= 2 && d <= 4) el.className += " wk" + (d === 2 ? " wk-s" : d === 4 ? " wk-e" : "");
+        el.addEventListener("click", function(){ showNext(+this.dataset.ev, 1); });
+      }
+      g.appendChild(el);
+    }
+    box.appendChild(g); cal.appendChild(box);
+  });
+  showNext(nIdx, 1);
+
+  // one .ics file with every dated event
+  document.getElementById("ics").addEventListener("click", function(){
+    function f(t){ return new Date(t).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); }
+    var L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//HackOverdrive//EN", "CALSCALE:GREGORIAN"];
+    EVENTS.forEach(function(e, k){
+      if (!e.t && !e.date) return;
+      L.push("BEGIN:VEVENT", "UID:hackoverdrive-" + k + "@hackoverdrive.com", "DTSTAMP:" + f(Date.now()));
+      if (e.t) L.push("DTSTART:" + f(e.t), "DTEND:" + f(e.end || e.t + 36e5));
+      else { var dd = e.date; L.push("DTSTART;VALUE=DATE:" + dd[0] + ("0" + (dd[1] + 1)).slice(-2) + ("0" + dd[2]).slice(-2)); }
+      L.push("SUMMARY:HackOverdrive: " + e.name, "DESCRIPTION:" + e.note + " https://hackoverdrive.com", "END:VEVENT");
+    });
+    L.push("END:VCALENDAR");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([L.join("\r\n")], { type: "text/calendar" }));
+    a.download = "HackOverdrive dates.ics"; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  });
 
   /* ---- nav countdown pill ---- */
   var np = document.getElementById("np-t");
@@ -860,7 +976,7 @@ if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matche
   var groups = [
     ["section h2.disp"], ["section .intro"], [".rule > div:first-child > p"], [".telemetry"],
     [".extra"], [".track"], [".tower li"], [".faq details"], [".signup-copy p", ".form"],
-    [".about-body p"], [".sponsor p", ".sponsor .ctas"], [".partners > *"], [".note"], [".specs li"]
+    [".about-body p"], [".sponsor p", ".sponsor .ctas"], [".partners > *"], [".note"], [".specs li"], ["#nx-card"], [".cal-month"], [".weekend > *"]
   ];
   var rv = [];
   groups.forEach(function(g){
